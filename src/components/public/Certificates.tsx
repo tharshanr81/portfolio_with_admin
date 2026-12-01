@@ -62,7 +62,7 @@ export function Certificates({ certificates = [] }: CertificatesProps) {
 						</h2>
 						<p className="text-sm sm:text-base text-secondary mt-2 max-w-xl">
 							Verified certifications from Zetheta Algorithms, Rinex, IIT Madras
-							NPTEL, Scaler, Infosys, and Unstop hackathon wins.
+							NPTEL and Unstop hackathon wins.
 						</p>
 					</div>
 
