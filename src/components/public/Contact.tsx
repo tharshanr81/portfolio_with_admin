@@ -194,7 +194,7 @@ export function Contact({
 							Send a direct message
 						</h3>
 						<p className="text-xs sm:text-sm text-secondary mb-8">
-							Submissions are stored securely in database persistent storage
+							Submissions are stored securely in my turso database storage
 							with real-time admin review.
 						</p>
 
