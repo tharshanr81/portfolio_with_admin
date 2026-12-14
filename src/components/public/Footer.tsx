@@ -34,7 +34,7 @@ export function Footer() {
 							href="https://github.com/tharshanr81"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface"
 							title="GitHub Profile"
 						>
 							<Github className="w-4 h-4" />
@@ -44,7 +44,7 @@ export function Footer() {
 							href="https://www.linkedin.com/in/tharshanr81/"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface"
 							title="LinkedIn Profile"
 						>
 							<Linkedin className="w-4 h-4" />
@@ -52,7 +52,7 @@ export function Footer() {
 
 						<a
 							href="mailto:tharshanr7878@gmail.com"
-							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface"
 							title="Direct Email"
 						>
 							<Mail className="w-4 h-4" />
@@ -60,7 +60,7 @@ export function Footer() {
 
 						<Link
 							href="/admin"
-							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-accent hover:bg-portfolio-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-accent hover:bg-portfolio-surface"
 							title="Admin CMS Management"
 						>
 							<ShieldCheck className="w-4 h-4" />
@@ -68,7 +68,7 @@ export function Footer() {
 
 						<button
 							onClick={scrollToTop}
-							className="portfolio-button inline-flex items-center justify-center p-2 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors ml-2"
+							className="portfolio-button inline-flex items-center justify-center p-2 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text ml-2"
 							title="Back to Top"
 							aria-label="Back to Top"
 						>

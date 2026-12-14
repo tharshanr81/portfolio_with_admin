@@ -36,7 +36,7 @@ export function Experience({ experiences = [] }: ExperienceProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col items-start mb-16">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col items-start mb-16">
 					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 						<span>04 | PLACES I'VE LEARNED & WORKED</span>
 					</div>
@@ -59,7 +59,7 @@ export function Experience({ experiences = [] }: ExperienceProps) {
 								{/* Timeline Dot */}
 								<div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-portfolio-surface border-2 border-portfolio-accent group-hover:scale-125 transition-transform" />
 
-								<div className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 transition-all duration-300 shadow-sm">
+								<div className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 shadow-sm">
 									{/* Top Bar: Role, Company, Period */}
 									<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
 										<div>

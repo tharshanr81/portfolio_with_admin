@@ -37,7 +37,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col md:flex-row md:items-end justify-between mb-16">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col md:flex-row md:items-end justify-between mb-16">
 					<div>
 						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>03 | A FEW THINGS I'VE BUILT</span>
@@ -62,7 +62,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 						return (
 							<div
 								key={project.id}
-								className="portfolio-card portfolio-reveal group relative rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 p-6 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-portfolio"
+								className="portfolio-card portfolio-reveal group relative rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 p-6 sm:p-10 shadow-sm hover:shadow-portfolio"
 							>
 								<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 									{/* Project Info */}
@@ -104,7 +104,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										<div className="flex items-center gap-4">
 											<button
 												onClick={() => setSelectedProject(project)}
-												className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill text-xs sm:text-sm font-medium transition-all shadow-portfolio"
+												className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill text-xs sm:text-sm font-medium shadow-portfolio"
 											>
 												<span>Case Study Details</span>
 												<ArrowUpRight className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 													href={project.githubUrl}
 													target="_blank"
 													rel="noopener noreferrer"
-													className="portfolio-button inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-text text-xs sm:text-sm font-medium hover:border-portfolio-accent/40 transition-colors"
+													className="portfolio-button inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-text text-xs sm:text-sm font-medium hover:border-portfolio-accent/40"
 												>
 													<Github className="w-4 h-4" />
 													<span>GitHub</span>
@@ -174,7 +174,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 						return (
 							<div
 								key={project.id}
-								className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-all duration-300 flex flex-col justify-between shadow-sm group"
+								className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 flex flex-col justify-between shadow-sm group"
 							>
 								<div>
 									<div className="flex items-center justify-between mb-4">
@@ -222,7 +222,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 											href={project.githubUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text transition-colors"
+											className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text"
 											title="View GitHub Repository"
 										>
 											<Github className="w-3.5 h-3.5" />

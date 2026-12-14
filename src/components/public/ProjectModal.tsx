@@ -63,7 +63,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 				{/* Close Button */}
 				<button
 					onClick={onClose}
-					className="portfolio-button absolute top-6 right-6 p-2 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors focus:outline-none"
+					className="portfolio-button absolute top-6 right-6 p-2 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text focus:outline-none"
 					aria-label="Close case study"
 				>
 					<X className="w-5 h-5" />
@@ -167,7 +167,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 							href={project.githubUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="portfolio-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-portfolio-elevated border border-portfolio-border text-portfolio-text font-medium text-xs sm:text-sm hover:border-portfolio-accent/40 transition-colors"
+							className="portfolio-button inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-portfolio-elevated border border-portfolio-border text-portfolio-text font-medium text-xs sm:text-sm hover:border-portfolio-accent/40"
 						>
 							<Github className="w-4 h-4" />
 							<span>View Repository</span>
@@ -179,7 +179,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 							href={project.liveUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-medium text-xs sm:text-sm shadow-portfolio transition-all"
+							className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-medium text-xs sm:text-sm shadow-portfolio"
 						>
 							<ExternalLink className="w-4 h-4" />
 							<span>Launch Live Demo</span>

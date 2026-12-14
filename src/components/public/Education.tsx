@@ -26,7 +26,7 @@ export function Education({ educations = [] }: EducationProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col items-start mb-16">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col items-start mb-16">
 					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 						<span>06 | MY ACADEMIC JOURNEY</span>
 					</div>
@@ -44,7 +44,7 @@ export function Education({ educations = [] }: EducationProps) {
 					{educations.map((edu, idx) => (
 						<div
 							key={edu.id}
-							className="portfolio-card portfolio-reveal p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-all duration-300 shadow-sm flex flex-col justify-between group"
+							className="portfolio-card portfolio-reveal p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 shadow-sm flex flex-col justify-between group"
 						>
 							<div>
 								<div className="flex items-center justify-between gap-4 mb-4">

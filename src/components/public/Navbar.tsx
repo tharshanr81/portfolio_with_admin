@@ -79,7 +79,7 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 							href={resumeUrl || "/resume.pdf"}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="portfolio-button inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text transition-all duration-200 hover:border-portfolio-accent/50 shadow-sm"
+							className="portfolio-button inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text hover:border-portfolio-accent/50 shadow-sm"
 						>
 							<FileDown className="w-3.5 h-3.5 text-portfolio-accent" />
 							<span>Resume</span>
@@ -91,7 +91,7 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 						{/* Admin Quick Link */}
 						<Link
 							href="/admin"
-							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface"
 							title="Admin Portal"
 						>
 							<ShieldCheck className="w-4 h-4 text-portfolio-accent" />

@@ -60,7 +60,7 @@ export function Hero({
 						<div className="portfolio-hero-enter portfolio-hero-actions flex flex-wrap items-center gap-4 w-full sm:w-auto">
 							<a
 								href="#projects"
-								className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-medium text-sm transition-all duration-300 shadow-portfolio hover:shadow-portfolio-hover group"
+								className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-medium text-sm shadow-portfolio hover:shadow-portfolio-hover group"
 							>
 								<span>Explore Featured Work</span>
 								<ArrowDownRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform" />
@@ -68,7 +68,7 @@ export function Hero({
 
 							<a
 								href="#contact"
-								className="portfolio-button inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text font-medium text-sm transition-all duration-300 hover:border-portfolio-accent/40"
+								className="portfolio-button inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text font-medium text-sm hover:border-portfolio-accent/40"
 							>
 								<Mail className="w-4 h-4 text-portfolio-accent" />
 								<span>Get in Touch</span>
@@ -78,7 +78,7 @@ export function Hero({
 								href={resumeUrl || "/resume.pdf"}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="portfolio-button inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text font-medium text-sm transition-all duration-300"
+								className="portfolio-button inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text font-medium text-sm"
 							>
 								<FileDown className="w-4 h-4" />
 								<span>Download CV</span>

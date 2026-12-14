@@ -52,7 +52,7 @@ export function Certificates({ certificates = [] }: CertificatesProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col md:flex-row md:items-end justify-between mb-12">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col md:flex-row md:items-end justify-between mb-12">
 					<div>
 						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>05 | LEARNING & GROWTH</span>
@@ -72,7 +72,7 @@ export function Certificates({ certificates = [] }: CertificatesProps) {
 							<button
 								key={cat}
 								onClick={() => setActiveCategory(cat)}
-								className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+								className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium ${
 									activeCategory === cat
 										? "portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
 										: "bg-portfolio-surface border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated"
@@ -89,7 +89,7 @@ export function Certificates({ certificates = [] }: CertificatesProps) {
 					{filteredCerts.map((cert) => (
 						<div
 							key={cert.id}
-							className="portfolio-card portfolio-reveal p-6 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-all duration-300 flex flex-col justify-between shadow-sm group"
+							className="portfolio-card portfolio-reveal p-6 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 flex flex-col justify-between shadow-sm group"
 						>
 							<div>
 								<div className="flex items-center justify-between mb-4">
@@ -153,7 +153,7 @@ export function Certificates({ certificates = [] }: CertificatesProps) {
 										href={cert.credentialUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="portfolio-button p-1.5 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text transition-colors"
+										className="portfolio-button p-1.5 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text"
 										title="External Verification"
 									>
 										<ExternalLink className="w-3.5 h-3.5" />
