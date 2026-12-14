@@ -174,7 +174,7 @@ export default function AdminEducationPage() {
         action={
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Education</span>
@@ -187,8 +187,8 @@ export default function AdminEducationPage() {
           <div
             className={`p-4 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 ${
               feedback.type === 'success'
-                ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                : 'bg-red-500/10 border border-red-500/20 text-red-400'
+                ? 'bg-portfolio-success/10 border border-portfolio-success/20 text-portfolio-success'
+                : 'bg-portfolio-danger/10 border border-portfolio-danger/20 text-portfolio-danger'
             }`}
           >
             {feedback.type === 'success' ? <Check className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -198,33 +198,33 @@ export default function AdminEducationPage() {
 
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-            <p className="text-xs font-mono text-secondary">Loading education records...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-portfolio-accent" />
+            <p className="text-xs font-mono text-portfolio-secondary">Loading education records...</p>
           </div>
         ) : (
           <div className="space-y-4">
             {educations.map((edu) => (
               <div
                 key={edu.id}
-                className="p-6 rounded-3xl bg-surface border border-surface-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-6 rounded-3xl bg-portfolio-surface border border-portfolio-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-1">
-                    <h3 className="font-bold text-lg text-primary">{edu.degree}</h3>
+                    <h3 className="font-bold text-lg text-portfolio-text">{edu.degree}</h3>
                     {edu.score && (
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-portfolio-success/10 text-portfolio-success border border-portfolio-success/20">
                         {edu.score}
                       </span>
                     )}
                   </div>
-                  <div className="text-sm font-semibold text-purple-400 mb-1">
+                  <div className="text-sm font-semibold text-portfolio-accent mb-1">
                     {edu.fieldOfStudy}
                   </div>
-                  <div className="text-xs text-secondary mb-2">
+                  <div className="text-xs text-portfolio-secondary mb-2">
                     {edu.institution} ({edu.startDate} – {edu.endDate || 'Present'})
                   </div>
                   {edu.description && (
-                    <p className="text-xs text-secondary max-w-2xl line-clamp-2">
+                    <p className="text-xs text-portfolio-secondary max-w-2xl line-clamp-2">
                       {edu.description}
                     </p>
                   )}
@@ -235,8 +235,8 @@ export default function AdminEducationPage() {
                     onClick={() => togglePublished(edu)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-colors ${
                       edu.published
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                        : 'bg-surface-elevated text-secondary border border-surface-border'
+                        ? 'bg-portfolio-success/10 text-portfolio-success border border-portfolio-success/20'
+                        : 'bg-portfolio-elevated text-portfolio-secondary border border-portfolio-border'
                     }`}
                   >
                     {edu.published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -245,14 +245,14 @@ export default function AdminEducationPage() {
 
                   <button
                     onClick={() => openEditModal(edu)}
-                    className="p-2 rounded-xl border border-surface-border bg-surface hover:bg-surface-elevated text-secondary hover:text-primary transition-colors"
+                    className="p-2 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
 
                   <button
                     onClick={() => handleDelete(edu.id)}
-                    className="p-2 rounded-xl border border-surface-border bg-surface hover:bg-red-500/10 text-secondary hover:text-red-400 transition-colors"
+                    className="p-2 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-danger/10 text-portfolio-secondary hover:text-portfolio-danger transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -266,15 +266,15 @@ export default function AdminEducationPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="fixed inset-0 bg-black/75 backdrop-blur-md" onClick={() => setIsModalOpen(false)} />
-          <div className="relative w-full max-w-lg bg-surface border border-surface-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-surface-border">
-              <h3 className="text-xl font-bold text-primary">
+          <div className="fixed inset-0 admin-modal-backdrop bg-black/75" onClick={() => setIsModalOpen(false)} />
+          <div className="admin-modal relative w-full max-w-lg bg-portfolio-surface border border-portfolio-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10">
+            <div className="flex items-center justify-between pb-4 mb-6 border-b border-portfolio-border">
+              <h3 className="text-xl font-bold text-portfolio-text">
                 {editingEdu ? 'Edit Academic Qualification' : 'Add Academic Qualification'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 rounded-full border border-surface-border bg-surface-elevated text-secondary hover:text-primary"
+                className="p-2 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -282,7 +282,7 @@ export default function AdminEducationPage() {
 
             <form onSubmit={handleSave} className="space-y-4 text-xs sm:text-sm">
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Institution Name *
                 </label>
                 <input
@@ -291,13 +291,13 @@ export default function AdminEducationPage() {
                   value={formData.institution}
                   onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
                   placeholder="Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Degree Name *
                   </label>
                   <input
@@ -306,11 +306,11 @@ export default function AdminEducationPage() {
                     value={formData.degree}
                     onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
                     placeholder="Bachelor of Technology (B.Tech Honours)"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Field of Study / Branch
                   </label>
                   <input
@@ -318,14 +318,14 @@ export default function AdminEducationPage() {
                     value={formData.fieldOfStudy}
                     onChange={(e) => setFormData({ ...formData, fieldOfStudy: e.target.value })}
                     placeholder="Artificial Intelligence & Data Science"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Score / CGPA
                   </label>
                   <input
@@ -333,11 +333,11 @@ export default function AdminEducationPage() {
                     value={formData.score}
                     onChange={(e) => setFormData({ ...formData, score: e.target.value })}
                     placeholder="CGPA: 7.80 / 10"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Start Year
                   </label>
                   <input
@@ -345,11 +345,11 @@ export default function AdminEducationPage() {
                     value={formData.startDate}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                     placeholder="2023"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     End Year
                   </label>
                   <input
@@ -357,13 +357,13 @@ export default function AdminEducationPage() {
                     value={formData.endDate}
                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                     placeholder="2027"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Academic Focus / Thesis
                 </label>
                 <textarea
@@ -371,47 +371,47 @@ export default function AdminEducationPage() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Specialization in full-stack engineering, decision intelligence, machine learning..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.displayOrder}
                     onChange={(e) => setFormData({ ...formData, displayOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div className="pt-6">
-                  <label className="inline-flex items-center gap-2 text-xs font-mono text-primary cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs font-mono text-portfolio-text cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.published}
                       onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
-                      className="rounded border-surface-border text-purple-600 focus:ring-purple-500"
+                      className="rounded border-portfolio-border text-portfolio-accent focus:ring-portfolio-accent"
                     />
                     <span>Visible on portfolio</span>
                   </label>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-6 border-t border-surface-border">
+              <div className="flex items-center justify-end gap-3 pt-6 border-t border-portfolio-border">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-surface-border bg-surface text-secondary hover:text-primary text-xs font-semibold"
+                  className="px-4 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface text-portfolio-secondary hover:text-portfolio-text text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : 'Save Qualification'}
                 </button>

@@ -1,0 +1,66 @@
+/* Admin UI uses the shared neutral/orange palette, but deliberately less motion than the public page. */
+.admin-theme ::selection { background-color: rgb(var(--portfolio-fill) / .3); color: rgb(var(--portfolio-text)); }
+.admin-theme :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid rgb(var(--portfolio-accent));
+  outline-offset: 2px;
+}
+.admin-theme :is(input, textarea, select):focus { border-color: rgb(var(--portfolio-accent)); }
+.admin-theme :is(.admin-action, .admin-action-primary, .portfolio-button) {
+  background-image: linear-gradient(rgb(var(--portfolio-fill)), rgb(var(--portfolio-fill)));
+  background-size: 0% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+  transition: background-size 280ms var(--portfolio-ease), color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.admin-theme .admin-action-primary {
+  background-image: linear-gradient(rgb(var(--portfolio-fill-hover)), rgb(var(--portfolio-fill-hover)));
+}
+.admin-theme :is(.admin-action, .admin-action-primary, .portfolio-button):not(:disabled):focus-visible {
+  background-size: 100% 100%;
+  color: rgb(var(--portfolio-on-fill));
+  border-color: rgb(var(--portfolio-fill));
+}
+.admin-theme :is(.admin-action, .admin-action-primary, .portfolio-button):not(:disabled):focus-visible svg { color: currentColor; }
+.admin-theme .admin-nav-item { transition: background-color 200ms ease, color 200ms ease; }
+.admin-theme .admin-metric-card { transition: translate 240ms var(--portfolio-ease), border-color 220ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .admin-theme :is(.admin-action, .admin-action-primary, .portfolio-button):not(:disabled):hover {
+    background-size: 100% 100%;
+    border-color: rgb(var(--portfolio-fill));
+    color: rgb(var(--portfolio-on-fill));
+  }
+  .admin-theme :is(.admin-action, .admin-action-primary, .portfolio-button):not(:disabled):hover svg { color: currentColor; }
+  .admin-theme .admin-nav-item:not(.admin-nav-active):hover {
+    background-color: rgb(var(--portfolio-accent) / .08);
+    color: rgb(var(--portfolio-accent));
+  }
+  .admin-theme .admin-metric-card:hover {
+    translate: 0 -2px;
+    border-color: rgb(var(--portfolio-accent) / .45);
+  }
+}
+/* No animated blur, perpetual badges, or scroll listeners in the admin. */
+.admin-login-ambient { background: radial-gradient(ellipse, rgb(var(--portfolio-fill) / .06), transparent 72%); }
+@keyframes admin-heading-enter { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes admin-fade { from { opacity: .4; } to { opacity: 1; } }
+.admin-heading { animation: admin-heading-enter 300ms var(--portfolio-ease) backwards; }
+.admin-metric-card, .admin-login-card { animation: admin-fade 280ms ease backwards; }
+.admin-metric-card:nth-child(2) { animation-delay: 40ms; }
+.admin-metric-card:nth-child(3) { animation-delay: 80ms; }
+.admin-metric-card:nth-child(4) { animation-delay: 120ms; }
+.admin-modal { animation: admin-fade 200ms ease backwards; }
+.admin-modal-backdrop { animation: admin-fade 150ms ease backwards; }
+html:has(.admin-theme) body { background-color: #fafafa; }
+html.dark:has(.admin-theme) body { background-color: #171717; }
+html:has(.admin-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ea580c; }
+html.dark:has(.admin-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ff6b00; }
+@media (prefers-reduced-motion: reduce) {
+  .admin-theme *, .admin-theme *::before, .admin-theme *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .admin-theme .admin-metric-card { translate: none !important; }
+}

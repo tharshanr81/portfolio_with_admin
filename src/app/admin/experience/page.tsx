@@ -191,7 +191,7 @@ export default function AdminExperiencePage() {
         action={
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Experience</span>
@@ -204,8 +204,8 @@ export default function AdminExperiencePage() {
           <div
             className={`p-4 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 ${
               feedback.type === 'success'
-                ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                : 'bg-red-500/10 border border-red-500/20 text-red-400'
+                ? 'bg-portfolio-success/10 border border-portfolio-success/20 text-portfolio-success'
+                : 'bg-portfolio-danger/10 border border-portfolio-danger/20 text-portfolio-danger'
             }`}
           >
             {feedback.type === 'success' ? <Check className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -215,23 +215,23 @@ export default function AdminExperiencePage() {
 
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-            <p className="text-xs font-mono text-secondary">Loading experiences...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-portfolio-accent" />
+            <p className="text-xs font-mono text-portfolio-secondary">Loading experiences...</p>
           </div>
         ) : (
           <div className="space-y-4">
             {experiences.map((exp) => (
               <div
                 key={exp.id}
-                className="p-6 rounded-3xl bg-surface border border-surface-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-6 rounded-3xl bg-portfolio-surface border border-portfolio-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-1">
-                    <h3 className="font-bold text-lg text-primary">{exp.role}</h3>
-                    <span className="text-sm font-semibold text-purple-400">@ {exp.company}</span>
+                    <h3 className="font-bold text-lg text-portfolio-text">{exp.role}</h3>
+                    <span className="text-sm font-semibold text-portfolio-accent">@ {exp.company}</span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-secondary mb-3">
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-portfolio-secondary mb-3">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {exp.startDate} – {exp.isCurrent ? 'Present' : exp.endDate}
@@ -244,7 +244,7 @@ export default function AdminExperiencePage() {
                     )}
                   </div>
 
-                  <p className="text-xs sm:text-sm text-secondary line-clamp-2 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-portfolio-secondary line-clamp-2 max-w-2xl">
                     {exp.description}
                   </p>
                 </div>
@@ -254,8 +254,8 @@ export default function AdminExperiencePage() {
                     onClick={() => togglePublished(exp)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-colors ${
                       exp.published
-                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                        : 'bg-surface-elevated text-secondary border border-surface-border'
+                        ? 'bg-portfolio-success/10 text-portfolio-success border border-portfolio-success/20'
+                        : 'bg-portfolio-elevated text-portfolio-secondary border border-portfolio-border'
                     }`}
                   >
                     {exp.published ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -264,14 +264,14 @@ export default function AdminExperiencePage() {
 
                   <button
                     onClick={() => openEditModal(exp)}
-                    className="p-2 rounded-xl border border-surface-border bg-surface hover:bg-surface-elevated text-secondary hover:text-primary transition-colors"
+                    className="p-2 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
 
                   <button
                     onClick={() => handleDelete(exp.id)}
-                    className="p-2 rounded-xl border border-surface-border bg-surface hover:bg-red-500/10 text-secondary hover:text-red-400 transition-colors"
+                    className="p-2 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-danger/10 text-portfolio-secondary hover:text-portfolio-danger transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -285,15 +285,15 @@ export default function AdminExperiencePage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="fixed inset-0 bg-black/75 backdrop-blur-md" onClick={() => setIsModalOpen(false)} />
-          <div className="relative w-full max-w-xl bg-surface border border-surface-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-surface-border">
-              <h3 className="text-xl font-bold text-primary">
+          <div className="fixed inset-0 admin-modal-backdrop bg-black/75" onClick={() => setIsModalOpen(false)} />
+          <div className="admin-modal relative w-full max-w-xl bg-portfolio-surface border border-portfolio-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 mb-6 border-b border-portfolio-border">
+              <h3 className="text-xl font-bold text-portfolio-text">
                 {editingExp ? 'Edit Experience' : 'Add Experience Entry'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 rounded-full border border-surface-border bg-surface-elevated text-secondary hover:text-primary"
+                className="p-2 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -302,7 +302,7 @@ export default function AdminExperiencePage() {
             <form onSubmit={handleSave} className="space-y-4 text-xs sm:text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Role Title *
                   </label>
                   <input
@@ -311,11 +311,11 @@ export default function AdminExperiencePage() {
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     placeholder="Frontend Developer Intern"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Company / Organization *
                   </label>
                   <input
@@ -324,14 +324,14 @@ export default function AdminExperiencePage() {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Zetheta Algorithms Pvt. Ltd."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Start Date
                   </label>
                   <input
@@ -339,11 +339,11 @@ export default function AdminExperiencePage() {
                     value={formData.startDate}
                     onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                     placeholder="Jan 2026"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     End Date
                   </label>
                   <input
@@ -352,11 +352,11 @@ export default function AdminExperiencePage() {
                     value={formData.endDate}
                     onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                     placeholder="Present"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none disabled:opacity-50"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none disabled:opacity-50"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Location
                   </label>
                   <input
@@ -364,25 +364,25 @@ export default function AdminExperiencePage() {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="Chennai / Remote"
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="pt-1">
-                <label className="inline-flex items-center gap-2 text-xs font-mono text-primary cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-mono text-portfolio-text cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.isCurrent}
                     onChange={(e) => setFormData({ ...formData, isCurrent: e.target.checked })}
-                    className="rounded border-surface-border text-purple-600 focus:ring-purple-500"
+                    className="rounded border-portfolio-border text-portfolio-accent focus:ring-portfolio-accent"
                   />
                   <span>Currently active in this position</span>
                 </label>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   General Overview Description
                 </label>
                 <textarea
@@ -390,12 +390,12 @@ export default function AdminExperiencePage() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Engineered high-performance real-time data visualizer..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Responsibilities & Impact (One bullet per line)
                 </label>
                 <textarea
@@ -403,47 +403,47 @@ export default function AdminExperiencePage() {
                   value={formData.responsibilitiesText}
                   onChange={(e) => setFormData({ ...formData, responsibilitiesText: e.target.value })}
                   placeholder="Responsibility 1&#10;Responsibility 2"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.displayOrder}
                     onChange={(e) => setFormData({ ...formData, displayOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
                 <div className="pt-6">
-                  <label className="inline-flex items-center gap-2 text-xs font-mono text-primary cursor-pointer">
+                  <label className="inline-flex items-center gap-2 text-xs font-mono text-portfolio-text cursor-pointer">
                     <input
                       type="checkbox"
                       checked={formData.published}
                       onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
-                      className="rounded border-surface-border text-purple-600 focus:ring-purple-500"
+                      className="rounded border-portfolio-border text-portfolio-accent focus:ring-portfolio-accent"
                     />
                     <span>Visible on portfolio</span>
                   </label>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-6 border-t border-surface-border">
+              <div className="flex items-center justify-end gap-3 pt-6 border-t border-portfolio-border">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-surface-border bg-surface text-secondary hover:text-primary text-xs font-semibold"
+                  className="px-4 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface text-portfolio-secondary hover:text-portfolio-text text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : 'Save Experience'}
                 </button>

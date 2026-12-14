@@ -168,8 +168,8 @@ export default function AdminProfilePage() {
 					<div
 						className={`p-4 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 ${
 							feedback.type === "success"
-								? "bg-emerald-500/10 border border-emerald-500/20 text-emerald-400"
-								: "bg-red-500/10 border border-red-500/20 text-red-400"
+								? "bg-portfolio-success/10 border border-portfolio-success/20 text-portfolio-success"
+								: "bg-portfolio-danger/10 border border-portfolio-danger/20 text-portfolio-danger"
 						}`}
 					>
 						{feedback.type === "success" ? (
@@ -183,37 +183,39 @@ export default function AdminProfilePage() {
 
 				{loading ? (
 					<div className="py-20 flex flex-col items-center justify-center gap-3">
-						<Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-						<p className="text-xs font-mono text-secondary">
+						<Loader2 className="w-8 h-8 animate-spin text-portfolio-accent" />
+						<p className="text-xs font-mono text-portfolio-secondary">
 							Loading profile...
 						</p>
 					</div>
 				) : (
 					<form onSubmit={handleSave} className="space-y-8 text-xs sm:text-sm">
 						{/* Identity & Avatar Card */}
-						<div className="p-6 sm:p-8 rounded-3xl bg-surface border border-surface-border shadow-sm space-y-6">
-							<h3 className="font-bold text-base text-primary pb-3 border-b border-surface-border">
+						<div className="p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border shadow-sm space-y-6">
+							<h3 className="font-bold text-base text-portfolio-text pb-3 border-b border-portfolio-border">
 								Identity & Visual Asset
 							</h3>
 
 							<div className="flex flex-col sm:flex-row items-center gap-6">
-								<div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-surface-elevated border-2 border-surface-border shrink-0 shadow-md">
+								<div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-portfolio-elevated border-2 border-portfolio-border shrink-0 shadow-md">
 									{formData.avatarUrl ? (
 										<Image
 											src={formData.avatarUrl}
 											alt="Avatar"
 											fill
+											sizes="112px"
+											decoding="async"
 											className="object-cover"
 										/>
 									) : (
-										<div className="w-full h-full flex items-center justify-center text-secondary">
+										<div className="w-full h-full flex items-center justify-center text-portfolio-secondary">
 											<User className="w-10 h-10" />
 										</div>
 									)}
 								</div>
 
 								<div className="space-y-2 flex-1">
-									<label className="block text-xs font-mono text-secondary">
+									<label className="block text-xs font-mono text-portfolio-secondary">
 										Profile Avatar Path or Upload
 									</label>
 									<div className="flex gap-2">
@@ -224,9 +226,9 @@ export default function AdminProfilePage() {
 												setFormData({ ...formData, avatarUrl: e.target.value })
 											}
 											placeholder="/uploads/avatar.png"
-											className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+											className="flex-1 px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 										/>
-										<label className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-surface-border bg-surface hover:bg-surface-elevated text-xs font-medium text-secondary hover:text-primary">
+										<label className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-xs font-medium text-portfolio-secondary hover:text-portfolio-text">
 											<Upload className="w-4 h-4" />
 											<span>Upload Avatar</span>
 											<input
@@ -237,7 +239,7 @@ export default function AdminProfilePage() {
 											/>
 										</label>
 									</div>
-									<p className="text-[11px] text-muted">
+									<p className="text-[11px] text-portfolio-muted">
 										Persistent server storage. PNG, JPG or WebP recommended.
 									</p>
 								</div>
@@ -245,7 +247,7 @@ export default function AdminProfilePage() {
 
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										Full Name *
 									</label>
 									<input
@@ -255,11 +257,11 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, name: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										Professional Role / Title *
 									</label>
 									<input
@@ -269,13 +271,13 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, role: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
 									/>
 								</div>
 							</div>
 
 							<div>
-								<label className="block text-xs font-mono text-secondary mb-1">
+								<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 									Hero Editorial Headline
 								</label>
 								<input
@@ -284,12 +286,12 @@ export default function AdminProfilePage() {
 									onChange={(e) =>
 										setFormData({ ...formData, headline: e.target.value })
 									}
-									className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+									className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
 								/>
 							</div>
 
 							<div>
-								<label className="block text-xs font-mono text-secondary mb-1">
+								<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 									Deep Narrative (About Section)
 								</label>
 								<textarea
@@ -298,20 +300,20 @@ export default function AdminProfilePage() {
 									onChange={(e) =>
 										setFormData({ ...formData, aboutDetails: e.target.value })
 									}
-									className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none resize-none"
+									className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none resize-none"
 								/>
 							</div>
 						</div>
 
 						{/* Contact Coordinates & Socials */}
-						<div className="p-6 sm:p-8 rounded-3xl bg-surface border border-surface-border shadow-sm space-y-4">
-							<h3 className="font-bold text-base text-primary pb-3 border-b border-surface-border">
+						<div className="p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border shadow-sm space-y-4">
+							<h3 className="font-bold text-base text-portfolio-text pb-3 border-b border-portfolio-border">
 								Contact Coordinates & Digital Footprint
 							</h3>
 
 							<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										Contact Email *
 									</label>
 									<input
@@ -321,11 +323,11 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, email: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										Phone Number
 									</label>
 									<input
@@ -334,11 +336,11 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, phone: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										Base Location
 									</label>
 									<input
@@ -347,14 +349,14 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, location: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
 								</div>
 							</div>
 
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										GitHub URL
 									</label>
 									<input
@@ -363,11 +365,11 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, githubUrl: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
 								</div>
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 										LinkedIn URL
 									</label>
 									<input
@@ -376,14 +378,14 @@ export default function AdminProfilePage() {
 										onChange={(e) =>
 											setFormData({ ...formData, linkedinUrl: e.target.value })
 										}
-										className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
 								</div>
 							</div>
 
 							{/* Resume File Upload */}
 							<div>
-								<label className="block text-xs font-mono text-secondary mb-1">
+								<label className="block text-xs font-mono text-portfolio-secondary mb-1">
 									Resume PDF File
 								</label>
 								<div className="flex gap-2">
@@ -394,9 +396,9 @@ export default function AdminProfilePage() {
 											setFormData({ ...formData, resumeUrl: e.target.value })
 										}
 										placeholder="/uploads/resume.pdf"
-										className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+										className="flex-1 px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
 									/>
-									<label className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-surface-border bg-surface hover:bg-surface-elevated text-xs font-medium text-secondary hover:text-primary">
+									<label className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-xs font-medium text-portfolio-secondary hover:text-portfolio-text">
 										<Upload className="w-4 h-4" />
 										<span>Upload Resume PDF</span>
 										<input
@@ -410,7 +412,7 @@ export default function AdminProfilePage() {
 							</div>
 
 							<div className="pt-2">
-								<label className="inline-flex items-center gap-2 text-xs font-mono text-primary cursor-pointer">
+								<label className="inline-flex items-center gap-2 text-xs font-mono text-portfolio-text cursor-pointer">
 									<input
 										type="checkbox"
 										checked={formData.isAvailable}
@@ -420,7 +422,7 @@ export default function AdminProfilePage() {
 												isAvailable: e.target.checked,
 											})
 										}
-										className="rounded border-surface-border text-purple-600 focus:ring-purple-500"
+										className="rounded border-portfolio-border text-portfolio-accent focus:ring-portfolio-accent"
 									/>
 									<span>
 										Mark as &quot;Available for Opportunities&quot; (displays
@@ -434,7 +436,7 @@ export default function AdminProfilePage() {
 							<button
 								type="submit"
 								disabled={submitting}
-								className="px-8 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-glow-sm disabled:opacity-50"
+								className="px-8 py-3 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill font-semibold text-xs sm:text-sm disabled:opacity-50"
 							>
 								{submitting ? "Persisting Profile..." : "Save Profile Changes"}
 							</button>
