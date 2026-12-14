@@ -287,3 +287,157 @@ body {
 .dark [class*="bg-emerald-"], .dark [class*="bg-pink-"] { background-color: rgba(212, 255, 36, 0.10) !important; }
 .dark [class*="border-purple-"], .dark [class*="border-indigo-"],
 .dark [class*="border-cyan-"], .dark [class*="border-emerald-"] { border-color: rgba(21, 88, 201, 0.38) !important; }
+
+/* Public portfolio theme. Admin and legacy routes retain their existing tokens. */
+.portfolio-theme {
+	--portfolio-canvas: 250 250 250; /* #FAFAFA */
+	--portfolio-text: 24 24 27; /* #18181B */
+	--portfolio-surface: 255 255 255;
+	--portfolio-elevated: 244 244 245;
+	--portfolio-border: 228 228 231;
+	--portfolio-secondary: 82 82 91;
+	--portfolio-muted: 113 113 122;
+	--portfolio-fill: 234 88 12; /* #EA580C */
+	--portfolio-accent: 194 65 12; /* #C2410C, legible small text */
+	--portfolio-on-fill: 24 24 27;
+	--portfolio-fill-hover: 251 146 60;
+	--portfolio-success: 21 128 61;
+	--portfolio-danger: 185 28 28;
+	--portfolio-shadow: 0 12px 28px -18px rgb(24 24 27 / .22);
+	--portfolio-ease: cubic-bezier(.22, .75, .25, 1);
+	color-scheme: light;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+.dark .portfolio-theme {
+	--portfolio-canvas: 23 23 23; /* #171717 */
+	--portfolio-text: 255 255 255; /* #FFFFFF */
+	--portfolio-surface: 34 34 34;
+	--portfolio-elevated: 42 42 42;
+	--portfolio-border: 51 51 51;
+	--portfolio-secondary: 197 197 197;
+	--portfolio-muted: 163 163 163;
+	--portfolio-fill: 255 107 0; /* #FF6B00 */
+	--portfolio-accent: 255 107 0;
+	--portfolio-on-fill: 23 23 23;
+	--portfolio-fill-hover: 255 153 76;
+	--portfolio-success: 134 239 172;
+	--portfolio-danger: 252 165 165;
+	--portfolio-shadow: 0 14px 32px -19px rgb(0 0 0 / .65);
+	color-scheme: dark;
+}
+.portfolio-theme ::selection {
+	background-color: rgb(var(--portfolio-fill) / .3);
+	color: rgb(var(--portfolio-text));
+}
+.portfolio-ambient {
+	background: radial-gradient(ellipse at 82% 12%, rgb(var(--portfolio-fill) / .035), transparent 52%);
+}
+.portfolio-theme :is(a, button, input, textarea):focus-visible {
+	outline: 2px solid rgb(var(--portfolio-accent));
+	outline-offset: 3px;
+}
+/* Keep the existing centered expanding underline, only recolor it. */
+.portfolio-theme .nav-link:hover span,
+.portfolio-theme .nav-link:focus-visible span {
+	background: none;
+	color: rgb(var(--portfolio-accent));
+	-webkit-text-fill-color: currentColor;
+}
+.portfolio-theme .nav-link::after { background: rgb(var(--portfolio-fill)); }
+.portfolio-theme .nav-link:focus-visible::after { width: calc(100% - 24px); }
+
+/* An expanding background layer avoids overlaying icons or text, and never shifts layout. */
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button) {
+	background-image: linear-gradient(rgb(var(--portfolio-fill)), rgb(var(--portfolio-fill)));
+	background-repeat: no-repeat;
+	background-position: left center;
+	background-size: 0% 100%;
+	transition: background-size 380ms var(--portfolio-ease), background-color 260ms ease,
+		border-color 260ms ease, color 220ms ease, box-shadow 260ms ease, scale 200ms ease;
+}
+.portfolio-theme .portfolio-button-primary {
+	background-image: linear-gradient(rgb(var(--portfolio-fill-hover)), rgb(var(--portfolio-fill-hover)));
+}
+.portfolio-theme .portfolio-button-primary svg { color: currentColor; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible {
+	background-size: 100% 100%;
+	border-color: rgb(var(--portfolio-fill));
+	color: rgb(var(--portfolio-on-fill));
+}
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible svg { color: currentColor; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):active { scale: .98; }
+.portfolio-card, .portfolio-form, .portfolio-chip, .portfolio-preview {
+	transition: translate 320ms var(--portfolio-ease), border-color 280ms ease,
+		background-color 300ms ease, box-shadow 320ms ease, color 300ms ease;
+}
+.portfolio-theme :is(.portfolio-card, .portfolio-form):focus-within { border-color: rgb(var(--portfolio-accent) / .55); }
+.portfolio-theme :is(input, textarea):focus { border-color: rgb(var(--portfolio-accent)); }
+.portfolio-theme .portfolio-detail-link svg,
+.portfolio-theme .portfolio-preview svg { transition: translate 300ms var(--portfolio-ease); }
+
+@media (hover: hover) and (pointer: fine) {
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover {
+		background-size: 100% 100%;
+		border-color: rgb(var(--portfolio-fill));
+		color: rgb(var(--portfolio-on-fill));
+	}
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover svg { color: currentColor; }
+	.portfolio-card:hover {
+		translate: 0 -3px;
+		border-color: rgb(var(--portfolio-accent) / .5);
+		box-shadow: var(--portfolio-shadow);
+	}
+	.portfolio-chip:hover {
+		translate: 0 -2px;
+		border-color: rgb(var(--portfolio-accent) / .45);
+		background-color: rgb(var(--portfolio-fill) / .08);
+	}
+	.portfolio-preview:hover { border-color: rgb(var(--portfolio-accent) / .6); box-shadow: var(--portfolio-shadow); }
+	.portfolio-theme .portfolio-detail-link:hover svg,
+	.portfolio-theme .portfolio-preview:hover svg { translate: 2px -2px; }
+	.portfolio-portrait-badge { transition: translate 350ms var(--portfolio-ease), border-color 300ms ease; }
+	.portfolio-hero-portrait:hover .portfolio-portrait-badge { translate: 0 -3px; border-color: rgb(var(--portfolio-accent) / .5); }
+}
+@keyframes portfolio-rise {
+	from { opacity: 0; transform: translateY(14px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes portfolio-line {
+	from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); }
+	to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes portfolio-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes portfolio-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes portfolio-pulse { 0% { transform: scale(1); opacity: .65; } 80%,100% { transform: scale(2.1); opacity: 0; } }
+.portfolio-hero-line { animation: portfolio-line 700ms var(--portfolio-ease) both; }
+.portfolio-hero-line-second { animation-delay: 100ms; }
+.portfolio-hero-enter { animation: portfolio-rise 620ms var(--portfolio-ease) both; }
+.portfolio-hero-name { animation-delay: 180ms; }
+.portfolio-hero-actions { animation-delay: 250ms; }
+.portfolio-hero-stats { animation-delay: 320ms; }
+.portfolio-hero-portrait { animation-delay: 140ms; }
+.portfolio-reveal.portfolio-in-view { animation: portfolio-rise 550ms var(--portfolio-ease) both; }
+.portfolio-reveal.portfolio-in-view:nth-child(3n + 2) { animation-delay: 65ms; }
+.portfolio-reveal.portfolio-in-view:nth-child(3n) { animation-delay: 120ms; }
+.portfolio-mobile-menu { animation: portfolio-rise 250ms var(--portfolio-ease) both; }
+.portfolio-dialog { animation: portfolio-dialog-in 300ms var(--portfolio-ease) both; }
+.portfolio-backdrop { animation: portfolio-fade 240ms ease both; }
+.portfolio-status-pulse { animation: portfolio-pulse 2.5s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+	html:has(.portfolio-theme) { scroll-behavior: auto; }
+	.portfolio-theme, .portfolio-theme *, .portfolio-theme *::before, .portfolio-theme *::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+	}
+	.portfolio-status-pulse { display: none; }
+	.portfolio-theme :is(.portfolio-card, .portfolio-chip, .portfolio-button, .portfolio-button-primary, button, img, svg, .portfolio-portrait-badge) { translate: none !important; scale: none !important; }
+	.portfolio-theme :is(img,svg) { transform: none !important; }
+}
+/* Keep overscroll and the scrollbar in harmony with the public theme. */
+html:has(.portfolio-theme) body { background-color: #fafafa; }
+html.dark:has(.portfolio-theme) body { background-color: #171717; }
+html:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ea580c; }
+html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ff6b00; }

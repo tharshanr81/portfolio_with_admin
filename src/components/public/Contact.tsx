@@ -82,19 +82,19 @@ export function Contact({
 	return (
 		<section
 			id="contact"
-			className="py-24 relative border-t border-surface-border"
+			className="py-24 relative border-t border-portfolio-border"
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
 					{/* Left Column: Contact Narrative & Channels */}
 					<div className="lg:col-span-5 flex flex-col items-start">
-						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-purple-500 bg-purple-500/10 border border-purple-500/20 mb-3">
+						<div className="portfolio-reveal inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>07 | DROP ME A LINE</span>
 						</div>
-						<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary mb-4">
+						<h2 className="portfolio-reveal text-3xl sm:text-4xl font-bold tracking-tight text-portfolio-text mb-4">
 							Let&apos;s build something remarkable together.
 						</h2>
-						<p className="text-base text-secondary leading-relaxed mb-8">
+						<p className="portfolio-reveal text-base text-portfolio-secondary leading-relaxed mb-8">
 							Whether you are hiring for full-stack engineering roles, exploring
 							technical collaboration, or interested in my capstone research, I
 							am always open to conversation.
@@ -104,46 +104,46 @@ export function Contact({
 						<div className="space-y-4 w-full mb-8">
 							<a
 								href={`mailto:${email}`}
-								className="flex items-center gap-4 p-4 rounded-2xl bg-surface border border-surface-border hover:border-purple-500/40 transition-colors group shadow-sm"
+								className="portfolio-card portfolio-reveal flex items-center gap-4 p-4 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-colors group shadow-sm"
 							>
-								<div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 group-hover:scale-105 transition-transform">
+								<div className="w-10 h-10 rounded-xl bg-portfolio-accent/5 border border-portfolio-accent/20 flex items-center justify-center text-portfolio-accent group-hover:scale-105 transition-transform">
 									<Mail className="w-5 h-5" />
 								</div>
 								<div>
-									<div className="text-xs text-secondary font-mono">
+									<div className="text-xs text-portfolio-secondary font-mono">
 										Email Address
 									</div>
-									<div className="text-sm font-semibold text-primary">
+									<div className="text-sm font-semibold text-portfolio-text">
 										{email}
 									</div>
 								</div>
 							</a>
 
 							{phone && (
-								<div className="flex items-center gap-4 p-4 rounded-2xl bg-surface border border-surface-border shadow-sm">
-									<div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+								<div className="portfolio-card portfolio-reveal flex items-center gap-4 p-4 rounded-2xl bg-portfolio-surface border border-portfolio-border shadow-sm">
+									<div className="w-10 h-10 rounded-xl bg-portfolio-accent/5 border border-portfolio-accent/20 flex items-center justify-center text-portfolio-accent">
 										<Phone className="w-5 h-5" />
 									</div>
 									<div>
-										<div className="text-xs text-secondary font-mono">
+										<div className="text-xs text-portfolio-secondary font-mono">
 											Phone
 										</div>
-										<div className="text-sm font-semibold text-primary">
+										<div className="text-sm font-semibold text-portfolio-text">
 											{phone}
 										</div>
 									</div>
 								</div>
 							)}
 
-							<div className="flex items-center gap-4 p-4 rounded-2xl bg-surface border border-surface-border shadow-sm">
-								<div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+							<div className="portfolio-card portfolio-reveal flex items-center gap-4 p-4 rounded-2xl bg-portfolio-surface border border-portfolio-border shadow-sm">
+								<div className="w-10 h-10 rounded-xl bg-portfolio-accent/5 border border-portfolio-accent/20 flex items-center justify-center text-portfolio-accent">
 									<MapPin className="w-5 h-5" />
 								</div>
 								<div>
-									<div className="text-xs text-secondary font-mono">
+									<div className="text-xs text-portfolio-secondary font-mono">
 										Current Location
 									</div>
-									<div className="text-sm font-semibold text-primary">
+									<div className="text-sm font-semibold text-portfolio-text">
 										{location}
 									</div>
 								</div>
@@ -151,15 +151,15 @@ export function Contact({
 						</div>
 
 						{/* Social & Resume Links */}
-						<div className="flex items-center gap-3 w-full">
+						<div className="portfolio-reveal flex items-center gap-3 w-full">
 							{githubUrl && (
 								<a
 									href={githubUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-surface-border bg-surface hover:bg-surface-elevated text-primary text-xs font-semibold hover:border-purple-500/40 transition-colors"
+									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
 								>
-									<Github className="w-4 h-4 text-purple-500" />
+									<Github className="w-4 h-4 text-portfolio-accent" />
 									<span>GitHub</span>
 								</a>
 							)}
@@ -169,9 +169,9 @@ export function Contact({
 									href={linkedinUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-surface-border bg-surface hover:bg-surface-elevated text-primary text-xs font-semibold hover:border-purple-500/40 transition-colors"
+									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
 								>
-									<Linkedin className="w-4 h-4 text-cyan-400" />
+									<Linkedin className="w-4 h-4 text-portfolio-accent" />
 									<span>LinkedIn</span>
 								</a>
 							)}
@@ -180,20 +180,20 @@ export function Contact({
 								href={resumeUrl || "/resume.pdf"}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-surface-border bg-surface hover:bg-surface-elevated text-primary text-xs font-semibold hover:border-purple-500/40 transition-colors"
+								className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
 							>
-								<FileDown className="w-4 h-4 text-emerald-400" />
+								<FileDown className="w-4 h-4 text-portfolio-accent" />
 								<span>Resume</span>
 							</a>
 						</div>
 					</div>
 
 					{/* Right Column: Working Contact Form */}
-					<div className="lg:col-span-7 bg-surface border border-surface-border rounded-3xl p-6 sm:p-10 shadow-sm">
-						<h3 className="text-xl sm:text-2xl font-bold text-primary mb-2">
+					<div className="portfolio-form portfolio-reveal lg:col-span-7 bg-portfolio-surface border border-portfolio-border rounded-3xl p-6 sm:p-10 shadow-sm">
+						<h3 className="text-xl sm:text-2xl font-bold text-portfolio-text mb-2">
 							Send a direct message
 						</h3>
-						<p className="text-xs sm:text-sm text-secondary mb-8">
+						<p className="text-xs sm:text-sm text-portfolio-secondary mb-8">
 							Submissions are stored securely in my database storage
 							with real-time admin review.
 						</p>
@@ -201,7 +201,7 @@ export function Contact({
 						<form onSubmit={handleSubmit} className="space-y-4">
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1.5">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1.5">
 										Your Name *
 									</label>
 									<input
@@ -212,12 +212,12 @@ export function Contact({
 											setFormData({ ...formData, name: e.target.value })
 										}
 										placeholder="e.g. John Doe"
-										className="w-full px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border text-primary text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition-all placeholder:text-muted"
+										className="w-full px-4 py-3 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text text-sm focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40 transition-all placeholder:text-portfolio-muted"
 									/>
 								</div>
 
 								<div>
-									<label className="block text-xs font-mono text-secondary mb-1.5">
+									<label className="block text-xs font-mono text-portfolio-secondary mb-1.5">
 										Email Address *
 									</label>
 									<input
@@ -228,13 +228,13 @@ export function Contact({
 											setFormData({ ...formData, email: e.target.value })
 										}
 										placeholder="john@company.com"
-										className="w-full px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border text-primary text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition-all placeholder:text-muted"
+										className="w-full px-4 py-3 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text text-sm focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40 transition-all placeholder:text-portfolio-muted"
 									/>
 								</div>
 							</div>
 
 							<div>
-								<label className="block text-xs font-mono text-secondary mb-1.5">
+								<label className="block text-xs font-mono text-portfolio-secondary mb-1.5">
 									Subject
 								</label>
 								<input
@@ -244,12 +244,12 @@ export function Contact({
 										setFormData({ ...formData, subject: e.target.value })
 									}
 									placeholder="Software Engineering Opportunity / Project Collaboration"
-									className="w-full px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border text-primary text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition-all placeholder:text-muted"
+									className="w-full px-4 py-3 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text text-sm focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40 transition-all placeholder:text-portfolio-muted"
 								/>
 							</div>
 
 							<div>
-								<label className="block text-xs font-mono text-secondary mb-1.5">
+								<label className="block text-xs font-mono text-portfolio-secondary mb-1.5">
 									Message *
 								</label>
 								<textarea
@@ -260,20 +260,20 @@ export function Contact({
 										setFormData({ ...formData, message: e.target.value })
 									}
 									placeholder="Share details regarding your role, timeline, or project..."
-									className="w-full px-4 py-3 rounded-xl bg-surface-elevated border border-surface-border text-primary text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition-all placeholder:text-muted resize-none"
+									className="w-full px-4 py-3 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text text-sm focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40 transition-all placeholder:text-portfolio-muted resize-none"
 								/>
 							</div>
 
 							{/* Status Banner */}
 							{status === "success" && (
-								<div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm flex items-center gap-2.5">
+								<div className="p-4 rounded-xl bg-portfolio-success/10 border border-portfolio-success/20 text-portfolio-success text-xs sm:text-sm flex items-center gap-2.5">
 									<CheckCircle2 className="w-5 h-5 shrink-0" />
 									<span>{statusMessage}</span>
 								</div>
 							)}
 
 							{status === "error" && (
-								<div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs sm:text-sm flex items-center gap-2.5">
+								<div className="p-4 rounded-xl bg-portfolio-danger/10 border border-portfolio-danger/20 text-portfolio-danger text-xs sm:text-sm flex items-center gap-2.5">
 									<AlertCircle className="w-5 h-5 shrink-0" />
 									<span>{statusMessage}</span>
 								</div>
@@ -283,7 +283,7 @@ export function Contact({
 							<button
 								type="submit"
 								disabled={status === "loading"}
-								className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 hover:bg-purple-700 text-white font-semibold text-sm transition-all duration-300 shadow-glow-sm hover:shadow-glow-md disabled:opacity-50 disabled:cursor-not-allowed"
+								className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-semibold text-sm transition-all duration-300 shadow-portfolio hover:shadow-portfolio-hover disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{status === "loading" ? (
 									<>

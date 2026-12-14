@@ -33,19 +33,19 @@ export function Projects({ projects = [] }: ProjectsProps) {
 	return (
 		<section
 			id="projects"
-			className="py-24 relative border-t border-surface-border"
+			className="py-24 relative border-t border-portfolio-border"
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
+				<div className="portfolio-reveal flex flex-col md:flex-row md:items-end justify-between mb-16">
 					<div>
-						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-purple-500 bg-purple-500/10 border border-purple-500/20 mb-3">
+						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>03 | A FEW THINGS I'VE BUILT</span>
 						</div>
-						<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+						<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-portfolio-text">
 							Things I've Brought to Life.
 						</h2>
-						<p className="text-sm sm:text-base text-secondary mt-2 max-w-xl">
+						<p className="text-sm sm:text-base text-portfolio-secondary mt-2 max-w-xl">
 							Production full-stack platforms, virtualized high-frequency
 							dashboards, and applied AI systems built with Next.js, TypeScript,
 							Python, and modern databases.
@@ -62,7 +62,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 						return (
 							<div
 								key={project.id}
-								className="group relative rounded-3xl bg-surface border border-surface-border hover:border-purple-500/40 p-6 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-glow-sm"
+								className="portfolio-card portfolio-reveal group relative rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 p-6 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-portfolio"
 							>
 								<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 									{/* Project Info */}
@@ -70,21 +70,21 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										className={`lg:col-span-7 ${isEven ? "order-1" : "order-1 lg:order-2"}`}
 									>
 										<div className="flex items-center gap-3 mb-4">
-											<span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+											<span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-portfolio-accent/5 text-portfolio-accent border border-portfolio-accent/20">
 												{project.status}
 											</span>
-											<span className="text-xs font-mono text-secondary">
+											<span className="text-xs font-mono text-portfolio-secondary">
 												Case Study 0{idx + 1}
 											</span>
 										</div>
 
-										<h3 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight mb-3 group-hover:text-purple-400 transition-colors">
+										<h3 className="text-2xl sm:text-3xl font-bold text-portfolio-text tracking-tight mb-3 group-hover:text-portfolio-accent transition-colors">
 											<Link href={projectPath(project.slug)} prefetch={false}>
 											  {project.title}
 											</Link>
 										</h3>
 
-										<p className="text-sm sm:text-base text-secondary leading-relaxed mb-6">
+										<p className="text-sm sm:text-base text-portfolio-secondary leading-relaxed mb-6">
 											{project.summary}
 										</p>
 
@@ -93,7 +93,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 											{techs.slice(0, 5).map((tech, i) => (
 												<span
 													key={i}
-													className="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-surface-elevated border border-surface-border text-primary"
+													className="portfolio-chip px-3 py-1 rounded-lg text-xs font-mono font-medium bg-portfolio-elevated border border-portfolio-border text-portfolio-text"
 												>
 													{tech}
 												</span>
@@ -104,7 +104,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										<div className="flex items-center gap-4">
 											<button
 												onClick={() => setSelectedProject(project)}
-												className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 hover:bg-purple-700 text-white text-xs sm:text-sm font-medium transition-all shadow-glow-sm"
+												className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill text-xs sm:text-sm font-medium transition-all shadow-portfolio"
 											>
 												<span>Case Study Details</span>
 												<ArrowUpRight className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 													href={project.githubUrl}
 													target="_blank"
 													rel="noopener noreferrer"
-													className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-surface-border bg-surface-elevated text-primary text-xs sm:text-sm font-medium hover:border-purple-500/40 transition-colors"
+													className="portfolio-button inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-text text-xs sm:text-sm font-medium hover:border-portfolio-accent/40 transition-colors"
 												>
 													<Github className="w-4 h-4" />
 													<span>GitHub</span>
@@ -130,15 +130,15 @@ export function Projects({ projects = [] }: ProjectsProps) {
 									>
 										<div
 											onClick={() => setSelectedProject(project)}
-											className="cursor-pointer relative aspect-[16/10] rounded-2xl bg-gradient-to-br from-surface-elevated via-surface to-purple-950/20 border border-surface-border p-6 flex flex-col justify-between overflow-hidden group-hover:border-purple-500/50 transition-all duration-300"
+											className="cursor-pointer relative aspect-[16/10] rounded-2xl bg-portfolio-elevated border border-portfolio-border p-6 flex flex-col justify-between overflow-hidden group-hover:border-portfolio-accent/50 transition-all duration-300"
 										>
 											<div className="flex items-center justify-between">
 												<div className="flex items-center gap-1.5">
-													<span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-													<span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-													<span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-danger/80" />
+													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-fill/80" />
+													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-success/80" />
 												</div>
-												<span className="text-[11px] font-mono text-secondary">
+												<span className="text-[11px] font-mono text-portfolio-secondary">
 													{idx === 0
 														? "Full-Stack Architecture"
 														: "Digital Twin Simulation"}
@@ -146,17 +146,17 @@ export function Projects({ projects = [] }: ProjectsProps) {
 											</div>
 
 											<div className="py-4">
-												<div className="text-xs font-mono text-purple-400 mb-1">
+												<div className="text-xs font-mono text-portfolio-accent mb-1">
 													System Highlight:
 												</div>
-												<p className="text-xs text-secondary line-clamp-3">
+												<p className="text-xs text-portfolio-secondary line-clamp-3">
 													{project.problemSolved || project.description}
 												</p>
 											</div>
 
-											<div className="flex items-center justify-between text-xs text-secondary font-mono pt-3 border-t border-surface-border/50">
+											<div className="flex items-center justify-between text-xs text-portfolio-secondary font-mono pt-3 border-t border-portfolio-border/50">
 												<span>Click to view breakdown</span>
-												<ArrowUpRight className="w-3.5 h-3.5 text-purple-400" />
+												<ArrowUpRight className="w-3.5 h-3.5 text-portfolio-accent" />
 											</div>
 										</div>
 									</div>
@@ -174,25 +174,25 @@ export function Projects({ projects = [] }: ProjectsProps) {
 						return (
 							<div
 								key={project.id}
-								className="p-6 sm:p-8 rounded-3xl bg-surface border border-surface-border hover:border-purple-500/40 transition-all duration-300 flex flex-col justify-between shadow-sm group"
+								className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-all duration-300 flex flex-col justify-between shadow-sm group"
 							>
 								<div>
 									<div className="flex items-center justify-between mb-4">
-										<span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+										<span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-portfolio-accent/5 text-portfolio-accent border border-portfolio-accent/20">
 											{project.status}
 										</span>
-										<span className="text-xs font-mono text-secondary">
+										<span className="text-xs font-mono text-portfolio-secondary">
 											0{idx + 3}
 										</span>
 									</div>
 
-									<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight mb-2 group-hover:text-purple-400 transition-colors">
+									<h3 className="text-xl sm:text-2xl font-bold text-portfolio-text tracking-tight mb-2 group-hover:text-portfolio-accent transition-colors">
 										<Link href={projectPath(project.slug)} prefetch={false}>
 										  {project.title}
 										</Link>
 									</h3>
 
-									<p className="text-xs sm:text-sm text-secondary leading-relaxed mb-6">
+									<p className="text-xs sm:text-sm text-portfolio-secondary leading-relaxed mb-6">
 										{project.summary}
 									</p>
 
@@ -200,7 +200,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										{techs.slice(0, 4).map((tech, i) => (
 											<span
 												key={i}
-												className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-surface-elevated border border-surface-border text-primary"
+												className="portfolio-chip px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-portfolio-elevated border border-portfolio-border text-portfolio-text"
 											>
 												{tech}
 											</span>
@@ -208,10 +208,10 @@ export function Projects({ projects = [] }: ProjectsProps) {
 									</div>
 								</div>
 
-								<div className="pt-4 border-t border-surface-border flex items-center justify-between">
+								<div className="pt-4 border-t border-portfolio-border flex items-center justify-between">
 									<button
 										onClick={() => setSelectedProject(project)}
-										className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+										className="portfolio-detail-link inline-flex items-center gap-1.5 text-xs font-semibold text-portfolio-accent hover:text-portfolio-accent transition-colors"
 									>
 										<span>Read Architecture Specs</span>
 										<ArrowUpRight className="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 											href={project.githubUrl}
 											target="_blank"
 											rel="noopener noreferrer"
-											className="p-2 rounded-full border border-surface-border text-secondary hover:text-primary transition-colors"
+											className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text transition-colors"
 											title="View GitHub Repository"
 										>
 											<Github className="w-3.5 h-3.5" />

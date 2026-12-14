@@ -36,7 +36,7 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 		<header
 			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
 				scrolled
-					? "py-3 bg-canvas/80 backdrop-blur-xl border-b border-surface-border shadow-sm"
+					? "py-3 bg-portfolio-canvas/80 backdrop-blur-xl border-b border-portfolio-border shadow-sm"
 					: "py-5 bg-transparent"
 			}`}
 		>
@@ -54,7 +54,7 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 							<a
 								key={link.name}
 								href={link.href}
-								className="nav-link px-3 py-1.5 text-sm font-medium text-secondary rounded-full transition-all duration-300"
+								className="nav-link px-3 py-1.5 text-sm font-medium text-portfolio-secondary rounded-full transition-all duration-300"
 							>
 								<span>{link.name}</span>
 							</a>
@@ -65,10 +65,10 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 					<div className="hidden md:flex items-center gap-3">
 						{/* Status Pill */}
 						{isAvailable && (
-							<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+							<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-portfolio-success/10 text-portfolio-success border border-portfolio-success/20">
 								<span className="relative flex h-2 w-2">
-									<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-									<span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+									<span className="portfolio-status-pulse absolute inline-flex h-full w-full rounded-full bg-portfolio-success opacity-75"></span>
+									<span className="relative inline-flex rounded-full h-2 w-2 bg-portfolio-success"></span>
 								</span>
 								<span>Available</span>
 							</div>
@@ -79,31 +79,31 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 							href={resumeUrl || "/resume.pdf"}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-surface-border bg-surface hover:bg-surface-elevated text-primary transition-all duration-200 hover:border-purple-500/50 shadow-sm"
+							className="portfolio-button inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text transition-all duration-200 hover:border-portfolio-accent/50 shadow-sm"
 						>
-							<FileDown className="w-3.5 h-3.5 text-purple-500" />
+							<FileDown className="w-3.5 h-3.5 text-portfolio-accent" />
 							<span>Resume</span>
 						</a>
 
 						{/* Theme Toggle */}
-						<ThemeToggle />
+						<ThemeToggle portfolio />
 
 						{/* Admin Quick Link */}
 						<Link
 							href="/admin"
-							className="p-2 rounded-full border border-surface-border text-secondary hover:text-primary hover:bg-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
 							title="Admin Portal"
 						>
-							<ShieldCheck className="w-4 h-4 text-purple-400" />
+							<ShieldCheck className="w-4 h-4 text-portfolio-accent" />
 						</Link>
 					</div>
 
 					{/* Mobile Menu Button */}
 					<div className="flex md:hidden items-center gap-2">
-						<ThemeToggle />
+						<ThemeToggle portfolio />
 						<button
 							onClick={() => setMobileOpen(!mobileOpen)}
-							className="p-2 rounded-lg border border-surface-border bg-surface text-primary hover:bg-surface-elevated focus:outline-none"
+							className="p-2 rounded-lg border border-portfolio-border bg-portfolio-surface text-portfolio-text hover:bg-portfolio-elevated focus:outline-none"
 							aria-label="Toggle navigation menu"
 						>
 							{mobileOpen ? (
@@ -118,24 +118,24 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 
 			{/* Mobile Drawer */}
 			{mobileOpen && (
-				<div className="md:hidden border-b border-surface-border bg-canvas/95 backdrop-blur-2xl px-6 py-6 transition-all duration-300">
+				<div className="portfolio-mobile-menu md:hidden border-b border-portfolio-border bg-portfolio-canvas/95 backdrop-blur-2xl px-6 py-6 transition-all duration-300">
 					<div className="flex flex-col gap-3">
 						{navLinks.map((link) => (
 							<a
 								key={link.name}
 								href={link.href}
 								onClick={() => setMobileOpen(false)}
-								className="text-base font-medium text-secondary hover:text-purple-400 py-1 transition-colors"
+								className="text-base font-medium text-portfolio-secondary hover:text-portfolio-accent py-1 transition-colors"
 							>
 								{link.name}
 							</a>
 						))}
-						<div className="pt-4 border-t border-surface-border flex items-center justify-between">
+						<div className="pt-4 border-t border-portfolio-border flex items-center justify-between">
 							<a
 								href={resumeUrl || "/resume.pdf"}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full bg-purple-600 text-white shadow-glow-sm"
+								className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
 							>
 								<FileDown className="w-4 h-4" />
 								<span>Download CV</span>
@@ -143,7 +143,7 @@ export function Navbar({ isAvailable = true, resumeUrl }: NavbarProps) {
 							<Link
 								href="/admin"
 								onClick={() => setMobileOpen(false)}
-								className="inline-flex items-center gap-1.5 text-xs text-secondary hover:text-purple-400"
+								className="inline-flex items-center gap-1.5 text-xs text-portfolio-secondary hover:text-portfolio-accent"
 							>
 								<ShieldCheck className="w-4 h-4" />
 								<span>Admin CMS</span>

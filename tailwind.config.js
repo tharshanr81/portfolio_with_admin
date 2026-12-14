@@ -9,6 +9,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        portfolio: {
+          canvas: 'rgb(var(--portfolio-canvas) / <alpha-value>)',
+          surface: 'rgb(var(--portfolio-surface) / <alpha-value>)',
+          elevated: 'rgb(var(--portfolio-elevated) / <alpha-value>)',
+          border: 'rgb(var(--portfolio-border) / <alpha-value>)',
+          text: 'rgb(var(--portfolio-text) / <alpha-value>)',
+          secondary: 'rgb(var(--portfolio-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--portfolio-muted) / <alpha-value>)',
+          accent: 'rgb(var(--portfolio-accent) / <alpha-value>)',
+          fill: 'rgb(var(--portfolio-fill) / <alpha-value>)',
+          'on-fill': 'rgb(var(--portfolio-on-fill) / <alpha-value>)',
+          success: 'rgb(var(--portfolio-success) / <alpha-value>)',
+          danger: 'rgb(var(--portfolio-danger) / <alpha-value>)',
+        },
         canvas: {
           DEFAULT: 'var(--canvas)',
           subtle: 'var(--canvas-subtle)',
@@ -30,6 +44,8 @@ module.exports = {
         mono: ['var(--font-mono)', 'monospace'],
       },
       boxShadow: {
+        portfolio: '0 5px 16px -8px rgb(var(--portfolio-fill) / 0.24)',
+        'portfolio-hover': '0 12px 26px -14px rgb(var(--portfolio-fill) / 0.32)',
         'glow-sm': '0 0 20px -5px rgba(21, 88, 201, 0.30)',
         'glow-md': '0 0 35px -5px rgba(21, 88, 201, 0.40)',
         'glow-cyan': '0 0 30px -5px rgba(212, 255, 36, 0.18)',
