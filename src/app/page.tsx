@@ -1,3 +1,4 @@
+import { PortfolioMotion } from '@/components/public/PortfolioMotion';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getSiteUrl, portfolioTitle, portfolioDescription, publicHttpUrl, serializeJsonLd } from '@/lib/seo';
@@ -112,12 +113,13 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-canvas text-primary overflow-x-hidden selection:bg-purple-500/30">
+    <div className="portfolio-theme relative min-h-screen bg-portfolio-canvas text-portfolio-text overflow-x-hidden selection:bg-portfolio-accent/30">
+      <PortfolioMotion />
       {siteUrl && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileSchema) }} />
       )}
       {/* Background Subtle Mesh */}
-      <div className="fixed inset-0 pointer-events-none bg-mesh-dark dark:bg-mesh-dark opacity-60 z-0" />
+      <div className="fixed inset-0 pointer-events-none portfolio-ambient z-0" />
 
       <div className="relative z-10">
         <Navbar

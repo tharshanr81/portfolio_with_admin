@@ -36,17 +36,17 @@ export function Skills({ categories = [] }: SkillsProps) {
 	const getCategoryIcon = (name: string) => {
 		switch (name.toLowerCase()) {
 			case "frontend development":
-				return <Globe className="w-4 h-4 text-purple-400" />;
+				return <Globe className="w-4 h-4 text-portfolio-accent" />;
 			case "programming languages":
-				return <Code className="w-4 h-4 text-cyan-400" />;
+				return <Code className="w-4 h-4 text-portfolio-accent" />;
 			case "backend & automation":
-				return <Server className="w-4 h-4 text-emerald-400" />;
+				return <Server className="w-4 h-4 text-portfolio-accent" />;
 			case "databases & orm":
-				return <Database className="w-4 h-4 text-indigo-400" />;
+				return <Database className="w-4 h-4 text-portfolio-accent" />;
 			case "ai, ml & analytics":
-				return <Cpu className="w-4 h-4 text-pink-400" />;
+				return <Cpu className="w-4 h-4 text-portfolio-accent" />;
 			default:
-				return <Wrench className="w-4 h-4 text-amber-400" />;
+				return <Wrench className="w-4 h-4 text-portfolio-accent" />;
 		}
 	};
 
@@ -58,19 +58,19 @@ export function Skills({ categories = [] }: SkillsProps) {
 	return (
 		<section
 			id="skills"
-			className="py-24 relative border-t border-surface-border"
+			className="py-24 relative border-t border-portfolio-border"
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+				<div className="portfolio-reveal flex flex-col md:flex-row md:items-end justify-between mb-12">
 					<div>
-						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-purple-500 bg-purple-500/10 border border-purple-500/20 mb-3">
+						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>02 | What I Work With</span>
 						</div>
-						<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+						<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-portfolio-text">
 							How I Bring Ideas to Life
 						</h2>
-						<p className="text-sm sm:text-base text-secondary mt-2 max-w-xl">
+						<p className="text-sm sm:text-base text-portfolio-secondary mt-2 max-w-xl">
 							Organized by architectural domain. Real skills grounded in
 							production implementations, coursework, and competitive
 							challenges.
@@ -81,10 +81,10 @@ export function Skills({ categories = [] }: SkillsProps) {
 					<div className="flex items-center flex-wrap gap-2 mt-6 md:mt-0">
 						<button
 							onClick={() => setActiveTab("all")}
-							className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+							className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
 								activeTab === "all"
-									? "bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 text-white shadow-glow-sm"
-									: "bg-surface border border-surface-border text-secondary hover:text-primary hover:bg-surface-elevated"
+									? "portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
+									: "bg-portfolio-surface border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated"
 							}`}
 						>
 							All Categories
@@ -93,10 +93,10 @@ export function Skills({ categories = [] }: SkillsProps) {
 							<button
 								key={cat.id}
 								onClick={() => setActiveTab(cat.id)}
-								className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 ${
+								className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 ${
 									activeTab === cat.id
-										? "bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 text-white shadow-glow-sm"
-										: "bg-surface border border-surface-border text-secondary hover:text-primary hover:bg-surface-elevated"
+										? "portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
+										: "bg-portfolio-surface border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated"
 								}`}
 							>
 								{getCategoryIcon(cat.name)}
@@ -111,14 +111,14 @@ export function Skills({ categories = [] }: SkillsProps) {
 					{displayedCategories.map((cat) => (
 						<div
 							key={cat.id}
-							className="p-6 rounded-2xl bg-surface border border-surface-border hover:border-purple-500/30 transition-all duration-300 shadow-sm flex flex-col justify-between"
+							className="portfolio-card portfolio-reveal p-6 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 transition-all duration-300 shadow-sm flex flex-col justify-between"
 						>
 							<div>
-								<div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-surface-border">
-									<div className="w-8 h-8 rounded-lg bg-surface-elevated border border-surface-border flex items-center justify-center">
+								<div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-portfolio-border">
+									<div className="w-8 h-8 rounded-lg bg-portfolio-elevated border border-portfolio-border flex items-center justify-center">
 										{getCategoryIcon(cat.name)}
 									</div>
-									<h3 className="font-semibold text-base text-primary">
+									<h3 className="font-semibold text-base text-portfolio-text">
 										{cat.name}
 									</h3>
 								</div>
@@ -128,18 +128,18 @@ export function Skills({ categories = [] }: SkillsProps) {
 									{cat.skills.map((skill) => (
 										<div
 											key={skill.id}
-											className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-elevated border border-surface-border/80 text-xs font-medium text-primary hover:border-purple-500/40 transition-colors"
+											className="portfolio-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-portfolio-elevated border border-portfolio-border/80 text-xs font-medium text-portfolio-text hover:border-portfolio-accent/40 transition-colors"
 										>
-											<CheckCircle2 className="w-3.5 h-3.5 text-purple-500/80" />
+											<CheckCircle2 className="w-3.5 h-3.5 text-portfolio-accent" />
 											<span>{skill.name}</span>
 										</div>
 									))}
 								</div>
 							</div>
 
-							<div className="mt-6 pt-4 border-t border-surface-border/60 flex items-center justify-between text-xs text-secondary font-mono">
+							<div className="mt-6 pt-4 border-t border-portfolio-border/60 flex items-center justify-between text-xs text-portfolio-secondary font-mono">
 								<span>{cat.skills.length} verified technologies</span>
-								<span className="text-purple-400">Production ready</span>
+								<span className="text-portfolio-accent">Production ready</span>
 							</div>
 						</div>
 					))}

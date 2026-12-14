@@ -32,56 +32,56 @@ export function Experience({ experiences = [] }: ExperienceProps) {
 	return (
 		<section
 			id="experience"
-			className="py-24 relative border-t border-surface-border"
+			className="py-24 relative border-t border-portfolio-border"
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="flex flex-col items-start mb-16">
-					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-purple-500 bg-purple-500/10 border border-purple-500/20 mb-3">
+				<div className="portfolio-reveal flex flex-col items-start mb-16">
+					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 						<span>04 | PLACES I'VE LEARNED & WORKED</span>
 					</div>
-					<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-primary">
+					<h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-portfolio-text">
 						Professional experience & internships.
 					</h2>
-					<p className="text-sm sm:text-base text-secondary mt-2 max-w-xl">
+					<p className="text-sm sm:text-base text-portfolio-secondary mt-2 max-w-xl">
 						Industry internships and production deliverables across frontend
 						engineering, UI/UX prototyping, and web systems.
 					</p>
 				</div>
 
 				{/* Timeline */}
-				<div className="relative border-l border-surface-border ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-12">
+				<div className="relative border-l border-portfolio-border ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-12">
 					{experiences.map((exp, idx) => {
 						const respList = parseResponsibilities(exp.responsibilities);
 
 						return (
 							<div key={exp.id} className="relative group">
 								{/* Timeline Dot */}
-								<div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-surface border-2 border-purple-500 group-hover:scale-125 transition-transform" />
+								<div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-portfolio-surface border-2 border-portfolio-accent group-hover:scale-125 transition-transform" />
 
-								<div className="p-6 sm:p-8 rounded-3xl bg-surface border border-surface-border hover:border-purple-500/30 transition-all duration-300 shadow-sm">
+								<div className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-3xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 transition-all duration-300 shadow-sm">
 									{/* Top Bar: Role, Company, Period */}
 									<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
 										<div>
-											<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight">
+											<h3 className="text-xl sm:text-2xl font-bold text-portfolio-text tracking-tight">
 												{exp.role}
 											</h3>
-											<div className="text-base font-semibold text-purple-500 mt-0.5">
+											<div className="text-base font-semibold text-portfolio-accent mt-0.5">
 												{exp.company}
 											</div>
 										</div>
 
-										<div className="flex flex-wrap items-center gap-3 text-xs font-mono text-secondary">
-											<div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-surface-border">
-												<Calendar className="w-3.5 h-3.5 text-purple-400" />
+										<div className="flex flex-wrap items-center gap-3 text-xs font-mono text-portfolio-secondary">
+											<div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-portfolio-elevated border border-portfolio-border">
+												<Calendar className="w-3.5 h-3.5 text-portfolio-accent" />
 												<span>
 													{exp.startDate} –{" "}
 													{exp.isCurrent ? "Present" : exp.endDate}
 												</span>
 											</div>
 											{exp.location && (
-												<div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-surface-border">
-													<MapPin className="w-3.5 h-3.5 text-cyan-400" />
+												<div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-portfolio-elevated border border-portfolio-border">
+													<MapPin className="w-3.5 h-3.5 text-portfolio-accent" />
 													<span>{exp.location}</span>
 												</div>
 											)}
@@ -89,22 +89,22 @@ export function Experience({ experiences = [] }: ExperienceProps) {
 									</div>
 
 									{/* Narrative Summary */}
-									<p className="text-sm sm:text-base text-secondary leading-relaxed mb-6">
+									<p className="text-sm sm:text-base text-portfolio-secondary leading-relaxed mb-6">
 										{exp.description}
 									</p>
 
 									{/* Bullet Responsibilities */}
 									{respList.length > 0 && (
-										<div className="space-y-2.5 pt-4 border-t border-surface-border/60">
-											<h4 className="text-xs font-mono font-medium text-primary uppercase tracking-wider">
+										<div className="space-y-2.5 pt-4 border-t border-portfolio-border/60">
+											<h4 className="text-xs font-mono font-medium text-portfolio-text uppercase tracking-wider">
 												Key Impact & Responsibilities:
 											</h4>
 											{respList.map((resp, i) => (
 												<div
 													key={i}
-													className="flex items-start gap-2.5 text-xs sm:text-sm text-secondary"
+													className="flex items-start gap-2.5 text-xs sm:text-sm text-portfolio-secondary"
 												>
-													<CheckCircle2 className="w-4 h-4 text-purple-500 shrink-0 mt-0.5" />
+													<CheckCircle2 className="w-4 h-4 text-portfolio-accent shrink-0 mt-0.5" />
 													<span>{resp}</span>
 												</div>
 											))}

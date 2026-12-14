@@ -10,19 +10,19 @@ export function Footer() {
 	};
 
 	return (
-		<footer className="border-t border-surface-border bg-canvas py-12 relative">
+		<footer className="border-t border-portfolio-border bg-portfolio-canvas py-12 relative">
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				<div className="flex flex-col md:flex-row items-center justify-between gap-6">
+				<div className="portfolio-reveal flex flex-col md:flex-row items-center justify-between gap-6">
 					{/* Brand & Copyright */}
 					<div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
-						<div className="w-7 h-7 rounded-2xl bg-gradient-to-l from-purple-500 via-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bold text-xs shadow-glow-sm">
+						<div className="w-7 h-7 rounded-2xl bg-portfolio-fill flex items-center justify-center text-portfolio-on-fill font-bold text-xs shadow-portfolio">
 							T
 						</div>
 						<div>
-							<div className="text-sm font-semibold text-primary">
+							<div className="text-sm font-semibold text-portfolio-text">
 								Tharshan R
 							</div>
-							<p className="text-xs text-secondary">
+							<p className="text-xs text-portfolio-secondary">
 								© {new Date().getFullYear()} Tharshan R. All rights reserved.
 							</p>
 						</div>
@@ -34,7 +34,7 @@ export function Footer() {
 							href="https://github.com/tharshanr81"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="p-2 rounded-full border border-surface-border text-secondary hover:text-primary hover:bg-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
 							title="GitHub Profile"
 						>
 							<Github className="w-4 h-4" />
@@ -44,7 +44,7 @@ export function Footer() {
 							href="https://www.linkedin.com/in/tharshanr81/"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="p-2 rounded-full border border-surface-border text-secondary hover:text-primary hover:bg-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
 							title="LinkedIn Profile"
 						>
 							<Linkedin className="w-4 h-4" />
@@ -52,7 +52,7 @@ export function Footer() {
 
 						<a
 							href="mailto:tharshanr7878@gmail.com"
-							className="p-2 rounded-full border border-surface-border text-secondary hover:text-primary hover:bg-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-surface transition-colors"
 							title="Direct Email"
 						>
 							<Mail className="w-4 h-4" />
@@ -60,7 +60,7 @@ export function Footer() {
 
 						<Link
 							href="/admin"
-							className="p-2 rounded-full border border-surface-border text-secondary hover:text-purple-400 hover:bg-surface transition-colors"
+							className="portfolio-button p-2 rounded-full border border-portfolio-border text-portfolio-secondary hover:text-portfolio-accent hover:bg-portfolio-surface transition-colors"
 							title="Admin CMS Management"
 						>
 							<ShieldCheck className="w-4 h-4" />
@@ -68,11 +68,11 @@ export function Footer() {
 
 						<button
 							onClick={scrollToTop}
-							className="inline-flex items-center justify-center p-2 rounded-full border border-surface-border bg-surface hover:bg-surface-elevated text-secondary hover:text-primary transition-colors ml-2"
+							className="portfolio-button inline-flex items-center justify-center p-2 rounded-full border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors ml-2"
 							title="Back to Top"
 							aria-label="Back to Top"
 						>
-							<ArrowUp className="w-4 h-4 text-purple-400" />
+							<ArrowUp className="w-4 h-4 text-portfolio-accent" />
 						</button>
 					</div>
 				</div>

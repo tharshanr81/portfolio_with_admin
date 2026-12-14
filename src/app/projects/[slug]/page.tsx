@@ -1,3 +1,4 @@
+import { PortfolioMotion } from '@/components/public/PortfolioMotion';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -57,58 +58,59 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const demo = publicHttpUrl(project.liveUrl);
 
   return (
-    <main className="min-h-screen bg-canvas text-primary px-4 sm:px-6 py-12 sm:py-20">
+    <main className="portfolio-theme min-h-screen bg-portfolio-canvas text-portfolio-text px-4 sm:px-6 py-12 sm:py-20">
+      <PortfolioMotion />
       <article className="max-w-4xl mx-auto">
-        <nav aria-label="Breadcrumb" className="text-sm text-secondary mb-10">
-          <Link href="/" className="hover:text-purple-400">Home</Link>
+        <nav aria-label="Breadcrumb" className="text-sm text-portfolio-secondary mb-10">
+          <Link href="/" className="portfolio-detail-link hover:text-portfolio-accent">Home</Link>
           <span aria-hidden="true"> / </span>
-          <Link href="/#projects" className="hover:text-purple-400">Projects</Link>
+          <Link href="/#projects" className="portfolio-detail-link hover:text-portfolio-accent">Projects</Link>
         </nav>
-        <p className="inline-flex rounded-full px-3 py-1 text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20 mb-4">
+        <p className="inline-flex rounded-full px-3 py-1 text-xs font-mono bg-portfolio-accent/5 text-portfolio-accent border border-portfolio-accent/20 mb-4">
           {project.status}
         </p>
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mb-4">{project.title}</h1>
-        <p className="text-lg leading-relaxed text-secondary mb-8">{project.summary}</p>
+        <h1 className="portfolio-hero-line text-3xl sm:text-5xl font-bold tracking-tight mb-4">{project.title}</h1>
+        <p className="portfolio-hero-enter portfolio-hero-name text-lg leading-relaxed text-portfolio-secondary mb-8">{project.summary}</p>
         {technologies.length > 0 && (
           <section className="mb-8" aria-labelledby="technologies">
             <h2 id="technologies" className="text-xl font-semibold mb-3">Technologies</h2>
             <ul className="flex flex-wrap gap-2">
               {technologies.map((tech, index) => (
-                <li key={index} className="px-3 py-1 rounded-lg text-sm font-mono bg-surface-elevated border border-surface-border">{tech}</li>
+                <li key={index} className="portfolio-chip px-3 py-1 rounded-lg text-sm font-mono bg-portfolio-elevated border border-portfolio-border">{tech}</li>
               ))}
             </ul>
           </section>
         )}
         <div className="space-y-6">
-          <section className="p-6 sm:p-8 rounded-2xl bg-surface border border-surface-border">
+          <section className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-2xl bg-portfolio-surface border border-portfolio-border">
             <h2 className="text-xl font-semibold mb-3">Project overview</h2>
-            <p className="whitespace-pre-line leading-relaxed text-secondary">{project.description}</p>
+            <p className="whitespace-pre-line leading-relaxed text-portfolio-secondary">{project.description}</p>
           </section>
           {project.problemSolved && (
-            <section className="p-6 sm:p-8 rounded-2xl bg-surface border border-surface-border">
+            <section className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-2xl bg-portfolio-surface border border-portfolio-border">
               <h2 className="text-xl font-semibold mb-3">Problem solved</h2>
-              <p className="whitespace-pre-line leading-relaxed text-secondary">{project.problemSolved}</p>
+              <p className="whitespace-pre-line leading-relaxed text-portfolio-secondary">{project.problemSolved}</p>
             </section>
           )}
           {features.length > 0 && (
-            <section className="p-6 sm:p-8 rounded-2xl bg-surface border border-surface-border">
+            <section className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-2xl bg-portfolio-surface border border-portfolio-border">
               <h2 className="text-xl font-semibold mb-3">Key features</h2>
-              <ul className="list-disc pl-5 space-y-2 text-secondary">
+              <ul className="list-disc pl-5 space-y-2 text-portfolio-secondary">
                 {features.map((feature, index) => <li key={index}>{feature}</li>)}
               </ul>
             </section>
           )}
           {project.architecture && (
-            <section className="p-6 sm:p-8 rounded-2xl bg-surface border border-surface-border">
+            <section className="portfolio-card portfolio-reveal p-6 sm:p-8 rounded-2xl bg-portfolio-surface border border-portfolio-border">
               <h2 className="text-xl font-semibold mb-3">Architecture</h2>
-              <p className="whitespace-pre-line leading-relaxed text-secondary">{project.architecture}</p>
+              <p className="whitespace-pre-line leading-relaxed text-portfolio-secondary">{project.architecture}</p>
             </section>
           )}
         </div>
         <div className="flex flex-wrap gap-4 mt-10">
-          {repository && <a href={repository} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full border border-surface-border bg-surface font-medium">View repository</a>}
-          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full bg-purple-600 text-white font-medium">Live demo</a>}
-          <Link href="/#contact" className="px-5 py-2.5 rounded-full border border-surface-border bg-surface font-medium">Contact Tharshan</Link>
+          {repository && <a href={repository} target="_blank" rel="noopener noreferrer" className="portfolio-button px-5 py-2.5 rounded-full border border-portfolio-border bg-portfolio-surface font-medium">View repository</a>}
+          {demo && <a href={demo} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-medium">Live demo</a>}
+          <Link href="/#contact" className="portfolio-button px-5 py-2.5 rounded-full border border-portfolio-border bg-portfolio-surface font-medium">Contact Tharshan</Link>
         </div>
       </article>
     </main>
