@@ -85,35 +85,35 @@ body {
 }
 
 /* Dark palette accents: cobalt blue and acid lime only */
-html.dark:not(:has(.portfolio-theme)) [class~="text-purple-500"], html.dark:not(:has(.portfolio-theme)) [class~="text-purple-400"],
-html.dark:not(:has(.portfolio-theme)) [class~="text-indigo-400"], html.dark:not(:has(.portfolio-theme)) [class~="text-indigo-500"],
-html.dark:not(:has(.portfolio-theme)) [class~="text-cyan-400"], html.dark:not(:has(.portfolio-theme)) [class~="text-cyan-500"] { color: #D4FF24 !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="text-purple-300"], html.dark:not(:has(.portfolio-theme)) [class~="text-cyan-300"] { color: #D4FF24 !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="bg-purple-500"], html.dark:not(:has(.portfolio-theme)) [class~="bg-purple-600"],
-html.dark:not(:has(.portfolio-theme)) [class~="bg-purple-700"], html.dark:not(:has(.portfolio-theme)) [class~="bg-indigo-500"],
-html.dark:not(:has(.portfolio-theme)) [class~="bg-cyan-400"], html.dark:not(:has(.portfolio-theme)) [class~="bg-cyan-500"] { background-color: #1558c9 !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="border-purple-500"], html.dark:not(:has(.portfolio-theme)) [class~="border-cyan-500"],
-html.dark:not(:has(.portfolio-theme)) [class~="border-indigo-500"] { border-color: rgba(21, 88, 201, 0.55) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="bg-purple-500/10"], html.dark:not(:has(.portfolio-theme)) [class~="bg-cyan-500/10"],
-html.dark:not(:has(.portfolio-theme)) [class~="bg-indigo-500/10"] { background-color: rgba(21, 88, 201, 0.14) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="border-purple-500/20"], html.dark:not(:has(.portfolio-theme)) [class~="border-cyan-500/20"],
-html.dark:not(:has(.portfolio-theme)) [class~="border-indigo-500/20"] { border-color: rgba(21, 88, 201, 0.30) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="border-purple-500/30"], html.dark:not(:has(.portfolio-theme)) [class~="border-purple-500/40"],
-html.dark:not(:has(.portfolio-theme)) [class~="border-purple-500/50"] { border-color: rgba(21, 88, 201, 0.55) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="from-purple-500"], html.dark:not(:has(.portfolio-theme)) [class~="from-purple-600"],
-html.dark:not(:has(.portfolio-theme)) [class~="from-purple-900"] { --tw-gradient-from: #1558c9 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(21 88 201 / 0) var(--tw-gradient-to-position) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="via-indigo-500"], html.dark:not(:has(.portfolio-theme)) [class~="via-indigo-500"] { --tw-gradient-stops: var(--tw-gradient-from), #1558c9 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="to-cyan-400"], html.dark:not(:has(.portfolio-theme)) [class~="to-cyan-500"],
-html.dark:not(:has(.portfolio-theme)) [class~="to-purple-950/40"], html.dark:not(:has(.portfolio-theme)) [class~="to-purple-950/20"] { --tw-gradient-to: #D4FF24 var(--tw-gradient-to-position) !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="hover\:text-purple-400"]:hover, html.dark:not(:has(.portfolio-theme)) [class~="group-hover\:text-purple-400"]:is(:hover, :focus) { color: #D4FF24 !important; }
-html.dark:not(:has(.portfolio-theme)) [class~="focus\:ring-purple-500/40"]:focus { --tw-ring-color: rgba(21, 88, 201, 0.55) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-purple-500"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-purple-400"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-indigo-400"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-indigo-500"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-cyan-400"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-cyan-500"] { color: #D4FF24 !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-purple-300"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="text-cyan-300"] { color: #D4FF24 !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-purple-500"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-purple-600"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-purple-700"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-indigo-500"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-cyan-400"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-cyan-500"] { background-color: #1558c9 !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-purple-500"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-cyan-500"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-indigo-500"] { border-color: rgba(21, 88, 201, 0.55) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-purple-500/10"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-cyan-500/10"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="bg-indigo-500/10"] { background-color: rgba(21, 88, 201, 0.14) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-purple-500/20"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-cyan-500/20"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-indigo-500/20"] { border-color: rgba(21, 88, 201, 0.30) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-purple-500/30"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-purple-500/40"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="border-purple-500/50"] { border-color: rgba(21, 88, 201, 0.55) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="from-purple-500"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="from-purple-600"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="from-purple-900"] { --tw-gradient-from: #1558c9 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(21 88 201 / 0) var(--tw-gradient-to-position) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="via-indigo-500"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="via-indigo-500"] { --tw-gradient-stops: var(--tw-gradient-from), #1558c9 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="to-cyan-400"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="to-cyan-500"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="to-purple-950/40"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="to-purple-950/20"] { --tw-gradient-to: #D4FF24 var(--tw-gradient-to-position) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="hover\:text-purple-400"]:hover, html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="group-hover\:text-purple-400"]:is(:hover, :focus) { color: #D4FF24 !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class~="focus\:ring-purple-500/40"]:focus { --tw-ring-color: rgba(21, 88, 201, 0.55) !important; }
 
 /* Cover opacity and shade variants used by existing components */
-html.dark:not(:has(.portfolio-theme)) [class*="text-purple-"], html.dark:not(:has(.portfolio-theme)) [class*="text-indigo-"],
-html.dark:not(:has(.portfolio-theme)) [class*="text-cyan-"], html.dark:not(:has(.portfolio-theme)) [class*="text-emerald-"],
-html.dark:not(:has(.portfolio-theme)) [class*="text-pink-"] { color: #D4FF24 !important; }
-html.dark:not(:has(.portfolio-theme)) [class*="bg-purple-"], html.dark:not(:has(.portfolio-theme)) [class*="bg-indigo-"],
-html.dark:not(:has(.portfolio-theme)) [class*="bg-cyan-"] { background-color: rgba(21, 88, 201, 0.16) !important; }
-html.dark:not(:has(.portfolio-theme)) [class*="bg-emerald-"], html.dark:not(:has(.portfolio-theme)) [class*="bg-pink-"] { background-color: rgba(212, 255, 36, 0.10) !important; }
-html.dark:not(:has(.portfolio-theme)) [class*="border-purple-"], html.dark:not(:has(.portfolio-theme)) [class*="border-indigo-"],
-html.dark:not(:has(.portfolio-theme)) [class*="border-cyan-"], html.dark:not(:has(.portfolio-theme)) [class*="border-emerald-"] { border-color: rgba(21, 88, 201, 0.38) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="text-purple-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="text-indigo-"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="text-cyan-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="text-emerald-"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="text-pink-"] { color: #D4FF24 !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="bg-purple-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="bg-indigo-"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="bg-cyan-"] { background-color: rgba(21, 88, 201, 0.16) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="bg-emerald-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="bg-pink-"] { background-color: rgba(212, 255, 36, 0.10) !important; }
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="border-purple-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="border-indigo-"],
+html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="border-cyan-"], html.dark:not(:has(.portfolio-theme, .admin-theme)) [class*="border-emerald-"] { border-color: rgba(21, 88, 201, 0.38) !important; }

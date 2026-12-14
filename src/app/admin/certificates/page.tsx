@@ -207,7 +207,7 @@ export default function AdminCertificatesPage() {
         action={
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Certificate</span>
@@ -220,8 +220,8 @@ export default function AdminCertificatesPage() {
           <div
             className={`p-4 rounded-2xl text-xs sm:text-sm flex items-center gap-2.5 ${
               feedback.type === 'success'
-                ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                : 'bg-red-500/10 border border-red-500/20 text-red-400'
+                ? 'bg-portfolio-success/10 border border-portfolio-success/20 text-portfolio-success'
+                : 'bg-portfolio-danger/10 border border-portfolio-danger/20 text-portfolio-danger'
             }`}
           >
             {feedback.type === 'success' ? <Check className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -236,25 +236,25 @@ export default function AdminCertificatesPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by title, issuer, or category..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface border border-surface-border text-primary text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-portfolio-surface border border-portfolio-border text-portfolio-text text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
             />
-            <Search className="w-4 h-4 text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-portfolio-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
-          <div className="text-xs font-mono text-secondary">
+          <div className="text-xs font-mono text-portfolio-secondary">
             {filtered.length} certificates
           </div>
         </div>
 
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-            <p className="text-xs font-mono text-secondary">Loading credentials...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-portfolio-accent" />
+            <p className="text-xs font-mono text-portfolio-secondary">Loading credentials...</p>
           </div>
         ) : (
-          <div className="bg-surface border border-surface-border rounded-3xl overflow-hidden shadow-sm">
+          <div className="bg-portfolio-surface border border-portfolio-border rounded-3xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-surface-elevated/70 border-b border-surface-border text-secondary font-mono text-xs uppercase">
+                <thead className="bg-portfolio-elevated/70 border-b border-portfolio-border text-portfolio-secondary font-mono text-xs uppercase">
                   <tr>
                     <th className="px-6 py-4">Preview</th>
                     <th className="px-6 py-4">Title & Issuer</th>
@@ -264,30 +264,30 @@ export default function AdminCertificatesPage() {
                     <th className="px-6 py-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-surface-border/60">
+                <tbody className="divide-y divide-portfolio-border/60">
                   {filtered.map((c) => (
-                    <tr key={c.id} className="hover:bg-surface-elevated/40 transition-colors">
+                    <tr key={c.id} className="hover:bg-portfolio-elevated/40 transition-colors">
                       <td className="px-6 py-4">
                         {c.fileUrl ? (
-                          <div className="relative w-12 h-10 rounded-lg overflow-hidden bg-black/20 border border-surface-border">
-                            <Image src={c.fileUrl} alt={c.title} fill className="object-cover" />
+                          <div className="relative w-12 h-10 rounded-lg overflow-hidden bg-black/20 border border-portfolio-border">
+                            <Image src={c.fileUrl} alt={c.title} fill sizes="48px" loading="lazy" decoding="async" className="object-cover" />
                           </div>
                         ) : (
-                          <div className="w-12 h-10 rounded-lg bg-surface-elevated border border-surface-border flex items-center justify-center text-secondary">
-                            <Award className="w-4 h-4 text-purple-400" />
+                          <div className="w-12 h-10 rounded-lg bg-portfolio-elevated border border-portfolio-border flex items-center justify-center text-portfolio-secondary">
+                            <Award className="w-4 h-4 text-portfolio-accent" />
                           </div>
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <div className="font-semibold text-primary">{c.title}</div>
-                        <div className="text-xs text-secondary mt-0.5">{c.issuer}</div>
+                        <div className="font-semibold text-portfolio-text">{c.title}</div>
+                        <div className="text-xs text-portfolio-secondary mt-0.5">{c.issuer}</div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="px-2.5 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-mono bg-portfolio-accent/10 text-portfolio-accent border border-portfolio-accent/20">
                           {c.category}
                         </span>
                       </td>
-                      <td className="px-6 py-4 font-mono text-secondary">
+                      <td className="px-6 py-4 font-mono text-portfolio-secondary">
                         {c.issueDate}
                       </td>
                       <td className="px-6 py-4">
@@ -295,8 +295,8 @@ export default function AdminCertificatesPage() {
                           onClick={() => togglePublished(c)}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono transition-colors ${
                             c.published
-                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                              : 'bg-surface-elevated text-secondary border border-surface-border'
+                              ? 'bg-portfolio-success/10 text-portfolio-success border border-portfolio-success/20'
+                              : 'bg-portfolio-elevated text-portfolio-secondary border border-portfolio-border'
                           }`}
                         >
                           {c.published ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -306,13 +306,13 @@ export default function AdminCertificatesPage() {
                       <td className="px-6 py-4 text-right space-x-2">
                         <button
                           onClick={() => openEditModal(c)}
-                          className="p-1.5 rounded-lg border border-surface-border bg-surface hover:bg-surface-elevated text-secondary hover:text-primary transition-colors"
+                          className="p-1.5 rounded-lg border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text transition-colors"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(c.id)}
-                          className="p-1.5 rounded-lg border border-surface-border bg-surface hover:bg-red-500/10 text-secondary hover:text-red-400 transition-colors"
+                          className="p-1.5 rounded-lg border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-danger/10 text-portfolio-secondary hover:text-portfolio-danger transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -329,15 +329,15 @@ export default function AdminCertificatesPage() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="fixed inset-0 bg-black/75 backdrop-blur-md" onClick={() => setIsModalOpen(false)} />
-          <div className="relative w-full max-w-lg bg-surface border border-surface-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-surface-border">
-              <h3 className="text-xl font-bold text-primary">
+          <div className="fixed inset-0 admin-modal-backdrop bg-black/75" onClick={() => setIsModalOpen(false)} />
+          <div className="admin-modal relative w-full max-w-lg bg-portfolio-surface border border-portfolio-border rounded-3xl p-6 sm:p-8 shadow-2xl z-10">
+            <div className="flex items-center justify-between pb-4 mb-6 border-b border-portfolio-border">
+              <h3 className="text-xl font-bold text-portfolio-text">
                 {editingCert ? 'Edit Certificate' : 'Upload New Certificate'}
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 rounded-full border border-surface-border bg-surface-elevated text-secondary hover:text-primary"
+                className="p-2 rounded-full border border-portfolio-border bg-portfolio-elevated text-portfolio-secondary hover:text-portfolio-text"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -345,7 +345,7 @@ export default function AdminCertificatesPage() {
 
             <form onSubmit={handleSave} className="space-y-4 text-xs sm:text-sm">
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Certificate Title *
                 </label>
                 <input
@@ -354,13 +354,13 @@ export default function AdminCertificatesPage() {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Python Development Certification"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Issuer Organization *
                   </label>
                   <input
@@ -369,11 +369,11 @@ export default function AdminCertificatesPage() {
                     value={formData.issuer}
                     onChange={(e) => setFormData({ ...formData, issuer: e.target.value })}
                     placeholder="e.g. NPTEL / Infosys"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Issue Date
                   </label>
                   <input
@@ -381,20 +381,20 @@ export default function AdminCertificatesPage() {
                     value={formData.issueDate}
                     onChange={(e) => setFormData({ ...formData, issueDate: e.target.value })}
                     placeholder="2025"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Category
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   >
                     <option value="Experience">Experience</option>
                     <option value="Web">Web</option>
@@ -405,20 +405,20 @@ export default function AdminCertificatesPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-secondary mb-1">
+                  <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.displayOrder}
                     onChange={(e) => setFormData({ ...formData, displayOrder: Number(e.target.value) })}
-                    className="w-full px-3 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="w-full px-3 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Credential URL
                 </label>
                 <input
@@ -426,12 +426,12 @@ export default function AdminCertificatesPage() {
                   value={formData.credentialUrl}
                   onChange={(e) => setFormData({ ...formData, credentialUrl: e.target.value })}
                   placeholder="https://..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none focus:ring-2 focus:ring-purple-500/40"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none focus:ring-2 focus:ring-portfolio-accent/40"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-secondary mb-1">
+                <label className="block text-xs font-mono text-portfolio-secondary mb-1">
                   Certificate Image / PDF File
                 </label>
                 <div className="flex gap-2">
@@ -440,9 +440,9 @@ export default function AdminCertificatesPage() {
                     value={formData.fileUrl}
                     onChange={(e) => setFormData({ ...formData, fileUrl: e.target.value })}
                     placeholder="/uploads/certificates/cert.jpg"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface-elevated border border-surface-border text-primary focus:outline-none"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-portfolio-elevated border border-portfolio-border text-portfolio-text focus:outline-none"
                   />
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-surface-border bg-surface hover:bg-surface-elevated text-xs font-medium text-secondary hover:text-primary">
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-xs font-medium text-portfolio-secondary hover:text-portfolio-text">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload</span>
                     <input type="file" accept="image/*,.pdf" onChange={handleFileUpload} className="hidden" />
@@ -451,29 +451,29 @@ export default function AdminCertificatesPage() {
               </div>
 
               <div className="pt-2">
-                <label className="inline-flex items-center gap-2 text-xs font-mono text-primary cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-mono text-portfolio-text cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.published}
                     onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
-                    className="rounded border-surface-border text-purple-600 focus:ring-purple-500"
+                    className="rounded border-portfolio-border text-portfolio-accent focus:ring-portfolio-accent"
                   />
                   <span>Show publicly on portfolio</span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-6 border-t border-surface-border">
+              <div className="flex items-center justify-end gap-3 pt-6 border-t border-portfolio-border">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-surface-border bg-surface text-secondary hover:text-primary text-xs font-semibold"
+                  className="px-4 py-2.5 rounded-xl border border-portfolio-border bg-portfolio-surface text-portfolio-secondary hover:text-portfolio-text text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold shadow-glow-sm disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl admin-action-primary bg-portfolio-fill text-portfolio-on-fill text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? 'Saving...' : 'Save Certificate'}
                 </button>

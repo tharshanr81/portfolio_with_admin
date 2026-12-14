@@ -1,5 +1,5 @@
-/* Public portfolio theme. Admin and legacy routes retain their existing tokens. */
-.portfolio-theme {
+/* Shared light/dark portfolio palette; interaction styles below are public-only. */
+:is(.portfolio-theme, .admin-theme) {
 	--portfolio-canvas: 250 250 250; /* #FAFAFA */
 	--portfolio-text: 24 24 27; /* #18181B */
 	--portfolio-surface: 255 255 255;
@@ -18,7 +18,7 @@
 	color-scheme: light;
 	transition: background-color 300ms ease, color 300ms ease;
 }
-.dark .portfolio-theme {
+.dark :is(.portfolio-theme, .admin-theme) {
 	--portfolio-canvas: 23 23 23; /* #171717 */
 	--portfolio-text: 255 255 255; /* #FFFFFF */
 	--portfolio-surface: 34 34 34;

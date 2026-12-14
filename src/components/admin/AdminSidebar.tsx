@@ -54,19 +54,19 @@ export function AdminSidebar({ unreadMessagesCount = 0 }: SidebarProps) {
   };
 
   return (
-    <aside className="w-64 bg-surface border-r border-surface-border flex flex-col justify-between h-screen sticky top-0 z-40 select-none">
+    <aside className="w-64 bg-portfolio-surface border-r border-portfolio-border flex flex-col justify-between h-screen sticky top-0 z-40 select-none">
       <div>
         {/* Brand Header */}
-        <div className="p-6 border-b border-surface-border flex items-center justify-between">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-glow-sm">
+        <div className="p-6 border-b border-portfolio-border flex items-center justify-between">
+          <Link prefetch={false} href="/admin" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-portfolio-fill flex items-center justify-center text-portfolio-on-fill font-bold text-sm">
               T
             </div>
             <div>
-              <div className="font-bold text-sm text-primary tracking-tight">
+              <div className="font-bold text-sm text-portfolio-text tracking-tight">
                 Portfolio CMS
               </div>
-              <div className="text-[11px] text-purple-400 font-mono">
+              <div className="text-[11px] text-portfolio-accent font-mono">
                 Admin Console
               </div>
             </div>
@@ -83,22 +83,22 @@ export function AdminSidebar({ unreadMessagesCount = 0 }: SidebarProps) {
             const Icon = item.icon;
 
             return (
-              <Link
+              <Link prefetch={false}
                 key={item.name}
                 href={item.href}
-                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 group ${
+                className={`admin-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 group ${
                   isActive
-                    ? 'bg-purple-600 text-white shadow-glow-sm'
-                    : 'text-secondary hover:text-primary hover:bg-surface-elevated'
+                    ? 'admin-nav-active bg-portfolio-fill text-portfolio-on-fill'
+                    : 'text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-secondary group-hover:text-purple-400'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-portfolio-on-fill' : 'text-portfolio-secondary group-hover:text-portfolio-accent'}`} />
                   <span>{item.name}</span>
                 </div>
 
                 {item.badge !== undefined && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500 text-white animate-pulse">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-portfolio-text text-portfolio-canvas">
                     {item.badge}
                   </span>
                 )}
@@ -109,22 +109,22 @@ export function AdminSidebar({ unreadMessagesCount = 0 }: SidebarProps) {
       </div>
 
       {/* Bottom Footer Actions */}
-      <div className="p-4 border-t border-surface-border space-y-2">
-        <Link
+      <div className="p-4 border-t border-portfolio-border space-y-2">
+        <Link prefetch={false}
           href="/"
           target="_blank"
-          className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-medium text-secondary hover:text-primary hover:bg-surface-elevated transition-colors border border-surface-border/60"
+          className="admin-action flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-medium text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated transition-colors border border-portfolio-border/60"
         >
           <div className="flex items-center gap-2">
-            <Globe className="w-3.5 h-3.5 text-cyan-400" />
+            <Globe className="w-3.5 h-3.5 text-portfolio-accent" />
             <span>View Public Site</span>
           </div>
-          <ChevronRight className="w-3.5 h-3.5 text-secondary" />
+          <ChevronRight className="w-3.5 h-3.5 text-portfolio-secondary" />
         </Link>
 
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+          className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-portfolio-danger hover:text-portfolio-danger hover:bg-portfolio-danger/10 transition-colors"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
