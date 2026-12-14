@@ -1,0 +1,216 @@
+/* Public portfolio theme. Admin and legacy routes retain their existing tokens. */
+.portfolio-theme {
+	--portfolio-canvas: 250 250 250; /* #FAFAFA */
+	--portfolio-text: 24 24 27; /* #18181B */
+	--portfolio-surface: 255 255 255;
+	--portfolio-elevated: 244 244 245;
+	--portfolio-border: 228 228 231;
+	--portfolio-secondary: 82 82 91;
+	--portfolio-muted: 113 113 122;
+	--portfolio-fill: 234 88 12; /* #EA580C */
+	--portfolio-accent: 194 65 12; /* #C2410C, legible small text */
+	--portfolio-on-fill: 24 24 27;
+	--portfolio-fill-hover: 253 186 116;
+	--portfolio-success: 21 128 61;
+	--portfolio-danger: 185 28 28;
+	--portfolio-shadow: 0 12px 28px -18px rgb(24 24 27 / .22);
+	--portfolio-ease: cubic-bezier(.22, .85, .22, 1);
+	color-scheme: light;
+	transition: background-color 300ms ease, color 300ms ease;
+}
+.dark .portfolio-theme {
+	--portfolio-canvas: 23 23 23; /* #171717 */
+	--portfolio-text: 255 255 255; /* #FFFFFF */
+	--portfolio-surface: 34 34 34;
+	--portfolio-elevated: 42 42 42;
+	--portfolio-border: 51 51 51;
+	--portfolio-secondary: 197 197 197;
+	--portfolio-muted: 163 163 163;
+	--portfolio-fill: 255 107 0; /* #FF6B00 */
+	--portfolio-accent: 255 107 0;
+	--portfolio-on-fill: 23 23 23;
+	--portfolio-fill-hover: 255 174 102;
+	--portfolio-success: 134 239 172;
+	--portfolio-danger: 252 165 165;
+	--portfolio-shadow: 0 14px 32px -19px rgb(0 0 0 / .65);
+	color-scheme: dark;
+}
+.portfolio-theme ::selection {
+	background-color: rgb(var(--portfolio-fill) / .3);
+	color: rgb(var(--portfolio-text));
+}
+.portfolio-ambient {
+	background: radial-gradient(ellipse at 82% 12%, rgb(var(--portfolio-fill) / .035), transparent 52%);
+}
+.portfolio-theme :is(a, button, input, textarea):focus-visible {
+	outline: 2px solid rgb(var(--portfolio-accent));
+	outline-offset: 3px;
+}
+/* Single public navbar rule, retaining the original centered expanding underline. */
+.portfolio-theme .nav-link { position: relative; text-decoration: none; }
+.portfolio-theme .nav-link span { transition: color 300ms ease; }
+.portfolio-theme .nav-link::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 0;
+	height: 2px;
+	background: rgb(var(--portfolio-fill));
+	transform: translateX(-50%);
+	transition: width 320ms var(--portfolio-ease);
+}
+.portfolio-theme .nav-link:hover::after,
+.portfolio-theme .nav-link:focus-visible::after { width: calc(100% - 24px); }
+.portfolio-theme .nav-link:hover span,
+.portfolio-theme .nav-link:focus-visible span {
+	background: none;
+	color: rgb(var(--portfolio-accent));
+	-webkit-text-fill-color: currentColor;
+}
+
+/* An expanding background layer avoids overlaying icons or text, and never shifts layout. */
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button) {
+	background-image: linear-gradient(rgb(var(--portfolio-fill)), rgb(var(--portfolio-fill)));
+	background-repeat: no-repeat;
+	background-position: left center;
+	background-size: 0% 100%;
+	transition: background-size 540ms var(--portfolio-ease), background-color 260ms ease,
+		border-color 260ms ease, color 220ms ease, box-shadow 260ms ease, scale 200ms ease;
+}
+.portfolio-theme .portfolio-button-primary {
+	background-image: linear-gradient(rgb(var(--portfolio-fill-hover)), rgb(var(--portfolio-fill-hover)));
+}
+.portfolio-theme .portfolio-button-primary svg { color: currentColor; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible {
+	background-size: 100% 100%;
+	border-color: rgb(var(--portfolio-fill));
+	color: rgb(var(--portfolio-on-fill));
+}
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible svg { color: currentColor; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):active { scale: .98; }
+.portfolio-card, .portfolio-form, .portfolio-chip, .portfolio-preview {
+	transition: translate 420ms var(--portfolio-ease), border-color 280ms ease,
+		background-color 300ms ease, box-shadow 420ms ease, color 300ms ease;
+}
+.portfolio-theme :is(.portfolio-card, .portfolio-form):focus-within { border-color: rgb(var(--portfolio-accent) / .55); }
+.portfolio-theme :is(input, textarea):focus { border-color: rgb(var(--portfolio-accent)); }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary) svg,
+.portfolio-theme .portfolio-detail-link svg,
+.portfolio-theme .portfolio-preview svg { transition: translate 300ms var(--portfolio-ease); }
+
+@media (hover: hover) and (pointer: fine) {
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover {
+		background-size: 100% 100%;
+		border-color: rgb(var(--portfolio-fill));
+		color: rgb(var(--portfolio-on-fill));
+	}
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover svg { color: currentColor; }
+	.portfolio-card:hover {
+		translate: 0 -6px;
+		border-color: rgb(var(--portfolio-accent) / .65);
+		box-shadow: var(--portfolio-shadow);
+	}
+	.portfolio-chip:hover {
+		translate: 0 -2px;
+		border-color: rgb(var(--portfolio-accent) / .45);
+		background-color: rgb(var(--portfolio-fill) / .08);
+	}
+	.portfolio-preview:hover { border-color: rgb(var(--portfolio-accent) / .6); box-shadow: var(--portfolio-shadow); }
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary):hover svg,
+	.portfolio-theme .portfolio-detail-link:hover svg,
+	.portfolio-theme .portfolio-preview:hover svg { translate: 2px -2px; }
+	.portfolio-portrait-badge { transition: translate 350ms var(--portfolio-ease), border-color 300ms ease; }
+	.portfolio-hero-portrait:hover .portfolio-portrait-badge { translate: 0 -5px; border-color: rgb(var(--portfolio-accent) / .5); }
+}
+/* Entrance transforms are temporary; hover uses independent translate/scale. */
+@keyframes portfolio-rise {
+	from { opacity: 0; transform: translateY(26px); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes portfolio-line {
+	from { opacity: 0; transform: translateY(22px); clip-path: inset(0 0 100% 0); }
+	to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes portfolio-portrait-in {
+	from { opacity: 0; transform: translateX(28px) scale(.965); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes portfolio-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes portfolio-dialog-in { from { opacity: 0; transform: translateY(20px) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes portfolio-pulse { 0% { transform: scale(1); opacity: .65; } 80%,100% { transform: scale(2.1); opacity: 0; } }
+
+/* Hero sequence runs on hydration so it is visible rather than finishing before the page is usable. */
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-line {
+	animation: portfolio-line 950ms var(--portfolio-ease) backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-line-second { animation-delay: 190ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-name,
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-actions > *,
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-stats > * {
+	animation: portfolio-rise 810ms var(--portfolio-ease) backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-name { animation-delay: 320ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-actions > * { animation-delay: 450ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-actions > :nth-child(2) { animation-delay: 530ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-actions > :nth-child(3) { animation-delay: 610ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-stats > * { animation-delay: 570ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-stats > :nth-child(2) { animation-delay: 650ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-stats > :nth-child(3) { animation-delay: 730ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-portrait {
+	animation: portfolio-portrait-in 1100ms var(--portfolio-ease) 150ms backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-portrait .portfolio-portrait-badge {
+	animation: portfolio-rise 750ms var(--portfolio-ease) 400ms backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-hero-portrait .portfolio-portrait-badge:last-child { animation-delay: 540ms; }
+
+/* Scroll entrances begin from a real waiting state, not a late visible-to-invisible flash. */
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-reveal:not(.portfolio-heading-group, .portfolio-form)[data-portfolio-reveal="pending"] {
+	opacity: 0;
+	transform: translateY(26px);
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-reveal:not(.portfolio-heading-group, .portfolio-form)[data-portfolio-reveal="shown"] {
+	animation: portfolio-rise 820ms var(--portfolio-ease) backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-reveal:not(.portfolio-heading-group, .portfolio-form)[data-portfolio-reveal="shown"]:nth-child(3n + 2) { animation-delay: 90ms; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-reveal:not(.portfolio-heading-group, .portfolio-form)[data-portfolio-reveal="shown"]:nth-child(3n) { animation-delay: 180ms; }
+/* Only text in a section header moves; interactive filter buttons remain stable. */
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-heading-group[data-portfolio-reveal="pending"] :is(h2, p) {
+	opacity: 0;
+	transform: translateY(26px);
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-heading-group[data-portfolio-reveal="shown"] h2 {
+	animation: portfolio-line 850ms var(--portfolio-ease) 120ms backwards;
+}
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-heading-group[data-portfolio-reveal="shown"] p {
+	animation: portfolio-rise 800ms var(--portfolio-ease) 210ms backwards;
+}
+/* Keep form fields and the submit button still, even during the fade-in. */
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-form[data-portfolio-reveal="pending"] { opacity: 0; }
+.portfolio-theme[data-portfolio-motion="ready"] .portfolio-form[data-portfolio-reveal="shown"] {
+	animation: portfolio-fade 720ms ease backwards;
+}
+.portfolio-mobile-menu { animation: portfolio-rise 360ms var(--portfolio-ease) backwards; }
+.portfolio-dialog { animation: portfolio-dialog-in 480ms var(--portfolio-ease) backwards; }
+.portfolio-backdrop { animation: portfolio-fade 300ms ease backwards; }
+.portfolio-status-pulse { animation: portfolio-pulse 2.5s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+	html:has(.portfolio-theme) { scroll-behavior: auto; }
+	.portfolio-theme, .portfolio-theme *, .portfolio-theme *::before, .portfolio-theme *::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+	}
+	.portfolio-theme .portfolio-reveal { opacity: 1 !important; transform: none !important; }
+	.portfolio-status-pulse { display: none; }
+	.portfolio-theme :is(.portfolio-card, .portfolio-chip, .portfolio-button, .portfolio-button-primary, button, img, svg, .portfolio-portrait-badge) { translate: none !important; scale: none !important; }
+	.portfolio-theme :is(img,svg) { transform: none !important; }
+}
+/* Keep overscroll and the scrollbar in harmony with the public theme. */
+html:has(.portfolio-theme) body { background-color: #fafafa; }
+html.dark:has(.portfolio-theme) body { background-color: #171717; }
+html:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ea580c; }
+html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover { background-color: #ff6b00; }

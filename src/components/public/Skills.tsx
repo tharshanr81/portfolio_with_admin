@@ -62,7 +62,7 @@ export function Skills({ categories = [] }: SkillsProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col md:flex-row md:items-end justify-between mb-12">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col md:flex-row md:items-end justify-between mb-12">
 					<div>
 						<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 							<span>02 | What I Work With</span>
@@ -81,7 +81,7 @@ export function Skills({ categories = [] }: SkillsProps) {
 					<div className="flex items-center flex-wrap gap-2 mt-6 md:mt-0">
 						<button
 							onClick={() => setActiveTab("all")}
-							className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+							className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium ${
 								activeTab === "all"
 									? "portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
 									: "bg-portfolio-surface border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated"
@@ -93,7 +93,7 @@ export function Skills({ categories = [] }: SkillsProps) {
 							<button
 								key={cat.id}
 								onClick={() => setActiveTab(cat.id)}
-								className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 ${
+								className={`portfolio-button px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 ${
 									activeTab === cat.id
 										? "portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill shadow-portfolio"
 										: "bg-portfolio-surface border border-portfolio-border text-portfolio-secondary hover:text-portfolio-text hover:bg-portfolio-elevated"
@@ -111,7 +111,7 @@ export function Skills({ categories = [] }: SkillsProps) {
 					{displayedCategories.map((cat) => (
 						<div
 							key={cat.id}
-							className="portfolio-card portfolio-reveal p-6 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 transition-all duration-300 shadow-sm flex flex-col justify-between"
+							className="portfolio-card portfolio-reveal p-6 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/30 shadow-sm flex flex-col justify-between"
 						>
 							<div>
 								<div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-portfolio-border">
@@ -128,7 +128,7 @@ export function Skills({ categories = [] }: SkillsProps) {
 									{cat.skills.map((skill) => (
 										<div
 											key={skill.id}
-											className="portfolio-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-portfolio-elevated border border-portfolio-border/80 text-xs font-medium text-portfolio-text hover:border-portfolio-accent/40 transition-colors"
+											className="portfolio-chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-portfolio-elevated border border-portfolio-border/80 text-xs font-medium text-portfolio-text hover:border-portfolio-accent/40"
 										>
 											<CheckCircle2 className="w-3.5 h-3.5 text-portfolio-accent" />
 											<span>{skill.name}</span>

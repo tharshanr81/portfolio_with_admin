@@ -104,7 +104,7 @@ export function Contact({
 						<div className="space-y-4 w-full mb-8">
 							<a
 								href={`mailto:${email}`}
-								className="portfolio-card portfolio-reveal flex items-center gap-4 p-4 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-colors group shadow-sm"
+								className="portfolio-card portfolio-reveal flex items-center gap-4 p-4 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 group shadow-sm"
 							>
 								<div className="w-10 h-10 rounded-xl bg-portfolio-accent/5 border border-portfolio-accent/20 flex items-center justify-center text-portfolio-accent group-hover:scale-105 transition-transform">
 									<Mail className="w-5 h-5" />
@@ -157,7 +157,7 @@ export function Contact({
 									href={githubUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
+									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40"
 								>
 									<Github className="w-4 h-4 text-portfolio-accent" />
 									<span>GitHub</span>
@@ -169,7 +169,7 @@ export function Contact({
 									href={linkedinUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
+									className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40"
 								>
 									<Linkedin className="w-4 h-4 text-portfolio-accent" />
 									<span>LinkedIn</span>
@@ -180,7 +180,7 @@ export function Contact({
 								href={resumeUrl || "/resume.pdf"}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40 transition-colors"
+								className="portfolio-button flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-portfolio-border bg-portfolio-surface hover:bg-portfolio-elevated text-portfolio-text text-xs font-semibold hover:border-portfolio-accent/40"
 							>
 								<FileDown className="w-4 h-4 text-portfolio-accent" />
 								<span>Resume</span>
@@ -283,7 +283,7 @@ export function Contact({
 							<button
 								type="submit"
 								disabled={status === "loading"}
-								className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-semibold text-sm transition-all duration-300 shadow-portfolio hover:shadow-portfolio-hover disabled:opacity-50 disabled:cursor-not-allowed"
+								className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl portfolio-button-primary bg-portfolio-fill text-portfolio-on-fill font-semibold text-sm shadow-portfolio hover:shadow-portfolio-hover disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{status === "loading" ? (
 									<>

@@ -50,7 +50,7 @@ export function About({ bio, aboutDetails }: AboutProps) {
 		>
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 				{/* Section Header */}
-				<div className="portfolio-reveal flex flex-col items-start mb-16">
+				<div className="portfolio-reveal portfolio-heading-group flex flex-col items-start mb-16">
 					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-portfolio-accent bg-portfolio-accent/5 border border-portfolio-accent/20 mb-3">
 						<span>01 | A Little About Me</span>
 					</div>
@@ -159,7 +159,7 @@ export function About({ bio, aboutDetails }: AboutProps) {
 					{pillars.map((p, idx) => (
 						<div
 							key={idx}
-							className="portfolio-card portfolio-reveal p-6 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 transition-all duration-300 group shadow-sm"
+							className="portfolio-card portfolio-reveal p-6 rounded-2xl bg-portfolio-surface border border-portfolio-border hover:border-portfolio-accent/40 group shadow-sm"
 						>
 							<div className="w-10 h-10 rounded-xl bg-portfolio-elevated border border-portfolio-border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
 								{p.icon}
