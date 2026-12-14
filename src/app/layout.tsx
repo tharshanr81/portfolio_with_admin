@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Tharshan R', url: 'https://github.com/tharshanr81' }],
   creator: 'Tharshan R',
   robots: { index: isIndexable(), follow: isIndexable() },
-  verification: process.env.GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || '38anBC2whl4qaJXxtC359PS8JZi2eIkexxnlN1rBuFE',
+  },
   icons: { icon: '/circle-t.png' },
 };
 
