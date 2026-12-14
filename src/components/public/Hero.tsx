@@ -26,7 +26,7 @@ export function Hero({
 	name = "Tharshan R",
 	role = "Frontend & Full-Stack Developer",
 	headline = "Architecting Resilient Digital Products & Intelligent Systems",
-	bio = "B.Tech (Honours) Artificial Intelligence & Data Science graduate. Building production-grade web applications, real-time virtualized dashboards, and machine learning pipelines.",
+	bio = "Final-year B.Tech (Honours) Artificial Intelligence & Data Science student. Building production-grade web applications, real-time virtualized dashboards, and machine learning pipelines.",
 	avatarUrl = "/uploads/avatar.png",
 	resumeUrl = "/resume.pdf",
 	isAvailable = true,
@@ -39,18 +39,18 @@ export function Hero({
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
 				<div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 					<div className="lg:col-span-7 flex flex-col items-start text-left">
-						<h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-primary leading-[1.3] mb-6">
+						<div className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-tight text-primary leading-[1.3] mb-6">
 							<span className="block mb-2">Engineering with precision.</span>
 
 							<span className="block pb-2 bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 bg-clip-text text-transparent hero-gradient">
 								Designing with purpose.
 							</span>
-						</h1>
+						</div>
 
 						<div className="flex flex-row flex-wrap items-start gap-3 mt-8 mb-7">
-							<span className="text-xl sm:text-[46px] font-semibold text-primary italic font-torken">
-								THARSHAN R
-							</span>
+							<h1 className="text-xl sm:text-[46px] font-semibold text-primary italic font-torken uppercase">
+								{name}
+							</h1>
 
 							<span className="text-sm sm:text-base font-semibold px-2.5 py-1 rounded-md border border-surface-border bg-slate-400 font-mono text-gray-800 dark:text-gray-200 dark:bg-slate-800">
 								{"-->"} {role}

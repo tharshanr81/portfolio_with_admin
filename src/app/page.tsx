@@ -1,4 +1,6 @@
 import React from 'react';
+import type { Metadata } from 'next';
+import { getSiteUrl, portfolioTitle, portfolioDescription, publicHttpUrl, serializeJsonLd } from '@/lib/seo';
 import { prisma } from '@/lib/prisma';
 import { Navbar } from '@/components/public/Navbar';
 import { Hero } from '@/components/public/Hero';
@@ -12,6 +14,28 @@ import { Contact } from '@/components/public/Contact';
 import { Footer } from '@/components/public/Footer';
 
 export const dynamic = 'force-dynamic';
+
+const siteUrl = getSiteUrl();
+
+export const metadata: Metadata = {
+  title: { absolute: portfolioTitle },
+  description: portfolioDescription,
+  alternates: siteUrl ? { canonical: '/' } : undefined,
+  openGraph: {
+    title: portfolioTitle,
+    description: portfolioDescription,
+    type: 'profile',
+    locale: 'en_IN',
+    siteName: 'Tharshan R Portfolio',
+    ...(siteUrl ? { url: '/', images: [{ url: '/photo.png', alt: 'Tharshan R' }] } : {}),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: portfolioTitle,
+    description: portfolioDescription,
+    ...(siteUrl ? { images: ['/photo.png'] } : {}),
+  },
+};
 
 async function getPortfolioData() {
   const [profile, projects, skillCategories, experiences, educations, certificates, settings] =
@@ -64,9 +88,34 @@ async function getPortfolioData() {
 export default async function HomePage() {
   const data = await getPortfolioData();
   const profile = data.profile;
+  const name = profile?.name || 'Tharshan R';
+  const sameAs = [profile?.githubUrl, profile?.linkedinUrl]
+    .map((url) => publicHttpUrl(url))
+    .filter((url): url is string => Boolean(url));
+  const image = siteUrl ? publicHttpUrl(profile?.avatarUrl || '/uploads/avatar.png', siteUrl) : undefined;
+  const profileSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: portfolioTitle,
+    url: siteUrl?.href,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': siteUrl ? new URL('#person', siteUrl).href : undefined,
+      name,
+      url: siteUrl?.href,
+      description: portfolioDescription,
+      jobTitle: profile?.role || 'Frontend & Full-Stack Developer',
+      image,
+      sameAs: sameAs.length ? sameAs : undefined,
+      knowsAbout: ['React', 'Next.js', 'TypeScript', 'Python', 'Artificial Intelligence', 'Data Science'],
+    },
+  };
 
   return (
     <div className="relative min-h-screen bg-canvas text-primary overflow-x-hidden selection:bg-purple-500/30">
+      {siteUrl && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileSchema) }} />
+      )}
       {/* Background Subtle Mesh */}
       <div className="fixed inset-0 pointer-events-none bg-mesh-dark dark:bg-mesh-dark opacity-60 z-0" />
 
