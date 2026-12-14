@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { projectPath } from "@/lib/seo";
 import { ProjectModal, ProjectData } from "./ProjectModal";
 import {
 	ArrowUpRight,
@@ -77,7 +79,9 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										</div>
 
 										<h3 className="text-2xl sm:text-3xl font-bold text-primary tracking-tight mb-3 group-hover:text-purple-400 transition-colors">
-											{project.title}
+											<Link href={projectPath(project.slug)} prefetch={false}>
+											  {project.title}
+											</Link>
 										</h3>
 
 										<p className="text-sm sm:text-base text-secondary leading-relaxed mb-6">
@@ -183,7 +187,9 @@ export function Projects({ projects = [] }: ProjectsProps) {
 									</div>
 
 									<h3 className="text-xl sm:text-2xl font-bold text-primary tracking-tight mb-2 group-hover:text-purple-400 transition-colors">
-										{project.title}
+										<Link href={projectPath(project.slug)} prefetch={false}>
+										  {project.title}
+										</Link>
 									</h3>
 
 									<p className="text-xs sm:text-sm text-secondary leading-relaxed mb-6">

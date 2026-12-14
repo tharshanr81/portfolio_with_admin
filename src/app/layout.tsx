@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { getSiteUrl, isIndexable, portfolioTitle, portfolioDescription } from '@/lib/seo';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -9,34 +10,19 @@ const inter = Inter({
   display: 'swap',
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: 'Tharshan R | Full-Stack Developer & Software Architect',
-  description:
-    'Portfolio of Tharshan R — B.Tech (Honours) AI & Data Science graduate, building scalable full-stack web applications, AI decision intelligence systems, and resilient digital architectures.',
-  keywords: [
-    'Tharshan R',
-    'Full-Stack Developer',
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Python',
-    'AI & Data Science',
-    'Software Engineer',
-    'Portfolio',
-  ],
+  metadataBase: siteUrl,
+  title: { default: portfolioTitle, template: '%s | Tharshan R' },
+  description: portfolioDescription,
   authors: [{ name: 'Tharshan R', url: 'https://github.com/tharshanr81' }],
   creator: 'Tharshan R',
-  openGraph: {
-    title: 'Tharshan R | Full-Stack Developer & Software Architect',
-    description:
-      'High-performance full-stack web apps, AI decision intelligence systems, and modern digital products.',
-    type: 'website',
-    locale: 'en_US',
-    siteName: 'Tharshan R Portfolio',
-  },
-  icons: {
-    icon: '/circle-t.png',
-  },
+  robots: { index: isIndexable(), follow: isIndexable() },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  icons: { icon: '/circle-t.png' },
 };
 
 export default function RootLayout({
