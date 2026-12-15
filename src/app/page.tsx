@@ -118,8 +118,8 @@ export default async function HomePage() {
       {siteUrl && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileSchema) }} />
       )}
-      {/* Background Subtle Mesh */}
-      <div className="fixed inset-0 pointer-events-none portfolio-ambient z-0" />
+      {/* Lightweight animated background, public portfolio only */}
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none portfolio-ambient z-0" />
 
       <div className="relative z-10">
         <Navbar

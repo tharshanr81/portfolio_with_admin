@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ProjectMedia } from "./ProjectMedia";
 import {
 	X,
 	ExternalLink,
@@ -88,6 +89,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 				<p className="text-base text-portfolio-secondary leading-relaxed mb-6">
 					{project.summary}
 				</p>
+
+				<ProjectMedia thumbnail={project.thumbnail} title={project.title} className="aspect-video mb-8" />
 
 				{/* Tech Stack Badges */}
 				<div className="flex flex-wrap gap-2 mb-8">

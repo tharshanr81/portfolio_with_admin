@@ -39,8 +39,24 @@
 	background-color: rgb(var(--portfolio-fill) / .3);
 	color: rgb(var(--portfolio-text));
 }
-.portfolio-ambient {
-	background: radial-gradient(ellipse at 82% 12%, rgb(var(--portfolio-fill) / .035), transparent 52%);
+/* One composited layer: gentle gradient movement without scroll listeners, canvas or video. */
+.portfolio-theme .portfolio-ambient {
+	overflow: hidden;
+	pointer-events: none;
+}
+.portfolio-theme .portfolio-ambient::before {
+	content: "";
+	position: absolute;
+	inset: -16%;
+	background:
+		radial-gradient(ellipse at 20% 30%, rgb(var(--portfolio-fill) / .13), transparent 43%),
+		radial-gradient(ellipse at 82% 72%, rgb(var(--portfolio-fill) / .09), transparent 46%);
+	animation: portfolio-ambient-drift 24s ease-in-out infinite alternate;
+}
+@keyframes portfolio-ambient-drift {
+	0% { transform: translate3d(-7%, -4%, 0) scale(1); }
+	50% { transform: translate3d(5%, -2%, 0) scale(1.06); }
+	100% { transform: translate3d(7%, 6%, 0) scale(1); }
 }
 .portfolio-theme :is(a, button, input, textarea):focus-visible {
 	outline: 2px solid rgb(var(--portfolio-accent));
@@ -70,7 +86,7 @@
 }
 
 /* An expanding background layer avoids overlaying icons or text, and never shifts layout. */
-.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button) {
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)) {
 	background-image: linear-gradient(rgb(var(--portfolio-fill)), rgb(var(--portfolio-fill)));
 	background-repeat: no-repeat;
 	background-position: left center;
@@ -82,13 +98,84 @@
 	background-image: linear-gradient(rgb(var(--portfolio-fill-hover)), rgb(var(--portfolio-fill-hover)));
 }
 .portfolio-theme .portfolio-button-primary svg { color: currentColor; }
-.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible {
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)):not(:disabled):focus-visible {
 	background-size: 100% 100%;
 	border-color: rgb(var(--portfolio-fill));
 	color: rgb(var(--portfolio-on-fill));
 }
-.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):focus-visible svg { color: currentColor; }
-.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):active { scale: .98; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)):not(:disabled):focus-visible svg { color: currentColor; }
+.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)):not(:disabled):active { scale: .98; }
+/* Text actions stay text actions, with a clean underline instead of a square fill. */
+.portfolio-theme button.portfolio-detail-link {
+	background: transparent;
+	color: rgb(var(--portfolio-accent));
+	text-align: left;
+}
+.portfolio-theme .portfolio-detail-link:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+	.portfolio-theme .portfolio-detail-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}
+
+/* Existing card geometry; keep screenshots fully visible rather than cropping UI. */
+.portfolio-theme .project-media-frame {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	border: 1px solid rgb(var(--portfolio-border));
+	border-radius: 1rem;
+	background: rgb(var(--portfolio-elevated));
+	transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+.portfolio-theme .project-media-asset {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+.portfolio-theme .project-media-caption {
+	position: absolute;
+	right: .6rem;
+	bottom: .6rem;
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	padding: .4rem .65rem;
+	border: 1px solid rgb(var(--portfolio-border));
+	border-radius: 999px;
+	background: rgb(var(--portfolio-surface) / .96);
+	color: rgb(var(--portfolio-text));
+	font-size: .75rem;
+	font-weight: 600;
+}
+.portfolio-theme .project-media-caption svg { color: rgb(var(--portfolio-accent)); }
+.portfolio-theme .project-media-play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 50%;
+	background: rgb(var(--portfolio-fill));
+	color: rgb(var(--portfolio-on-fill));
+	box-shadow: var(--portfolio-shadow);
+}
+.portfolio-theme .portfolio-project-preview:focus-visible { border-color: rgb(var(--portfolio-accent)); }
+@media (hover: hover) and (pointer: fine) {
+	.portfolio-theme .portfolio-project-preview:hover {
+		border-color: rgb(var(--portfolio-accent) / .65);
+		box-shadow: var(--portfolio-shadow);
+	}
+}
+
 .portfolio-card, .portfolio-form, .portfolio-chip, .portfolio-preview {
 	transition: translate 420ms var(--portfolio-ease), border-color 280ms ease,
 		background-color 300ms ease, box-shadow 420ms ease, color 300ms ease;
@@ -100,12 +187,12 @@
 .portfolio-theme .portfolio-preview svg { transition: translate 300ms var(--portfolio-ease); }
 
 @media (hover: hover) and (pointer: fine) {
-	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover {
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)):not(:disabled):hover {
 		background-size: 100% 100%;
 		border-color: rgb(var(--portfolio-fill));
 		color: rgb(var(--portfolio-on-fill));
 	}
-	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button):not(:disabled):hover svg { color: currentColor; }
+	.portfolio-theme :is(.portfolio-button, .portfolio-button-primary, button:not(.portfolio-detail-link, .portfolio-project-preview)):not(:disabled):hover svg { color: currentColor; }
 	.portfolio-card:hover {
 		translate: 0 -6px;
 		border-color: rgb(var(--portfolio-accent) / .65);
@@ -197,6 +284,7 @@
 .portfolio-status-pulse { animation: portfolio-pulse 2.5s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
 	html:has(.portfolio-theme) { scroll-behavior: auto; }
+	.portfolio-theme .portfolio-ambient::before { animation: none !important; }
 	.portfolio-theme, .portfolio-theme *, .portfolio-theme *::before, .portfolio-theme *::after {
 		animation-duration: 0.01ms !important;
 		animation-delay: 0ms !important;

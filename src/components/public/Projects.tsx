@@ -4,13 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { projectPath } from "@/lib/seo";
 import { ProjectModal, ProjectData } from "./ProjectModal";
+import { ProjectMedia } from "./ProjectMedia";
 import {
 	ArrowUpRight,
 	Github,
-	ExternalLink,
-	Sparkles,
-	Layers,
-	Terminal,
 } from "lucide-react";
 
 interface ProjectsProps {
@@ -128,37 +125,47 @@ export function Projects({ projects = [] }: ProjectsProps) {
 									<div
 										className={`lg:col-span-5 ${isEven ? "order-2" : "order-2 lg:order-1"}`}
 									>
-										<div
-											onClick={() => setSelectedProject(project)}
-											className="cursor-pointer relative aspect-[16/10] rounded-2xl bg-portfolio-elevated border border-portfolio-border p-6 flex flex-col justify-between overflow-hidden group-hover:border-portfolio-accent/50 transition-all duration-300"
-										>
-											<div className="flex items-center justify-between">
-												<div className="flex items-center gap-1.5">
-													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-danger/80" />
-													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-fill/80" />
-													<span className="w-2.5 h-2.5 rounded-full bg-portfolio-success/80" />
-												</div>
-												<span className="text-[11px] font-mono text-portfolio-secondary">
-													{idx === 0
-														? "Full-Stack Architecture"
-														: "Digital Twin Simulation"}
-												</span>
-											</div>
+										<ProjectMedia
+											thumbnail={project.thumbnail}
+											title={project.title}
+											onOpen={() => setSelectedProject(project)}
+											className="aspect-[16/10]"
+											fallback={
+												<button
+													type="button"
+													aria-label={`View ${project.title} case study`}
+													onClick={() => setSelectedProject(project)}
+													className="portfolio-project-preview cursor-pointer w-full text-left relative aspect-[16/10] rounded-2xl bg-portfolio-elevated border border-portfolio-border p-6 flex flex-col justify-between overflow-hidden group-hover:border-portfolio-accent/50 transition-all duration-300"
+												>
+													<span className="flex items-center justify-between">
+														<span className="flex items-center gap-1.5">
+															<span className="w-2.5 h-2.5 rounded-full bg-portfolio-danger/80" />
+															<span className="w-2.5 h-2.5 rounded-full bg-portfolio-fill/80" />
+															<span className="w-2.5 h-2.5 rounded-full bg-portfolio-success/80" />
+														</span>
+														<span className="text-[11px] font-mono text-portfolio-secondary">
+															{idx === 0
+																? "Full-Stack Architecture"
+																: "Digital Twin Simulation"}
+														</span>
+													</span>
 
-											<div className="py-4">
-												<div className="text-xs font-mono text-portfolio-accent mb-1">
-													System Highlight:
-												</div>
-												<p className="text-xs text-portfolio-secondary line-clamp-3">
-													{project.problemSolved || project.description}
-												</p>
-											</div>
+													<span className="block py-4">
+														<span className="block text-xs font-mono text-portfolio-accent mb-1">
+															System Highlight:
+														</span>
+														<span className="text-xs text-portfolio-secondary line-clamp-3">
+															{project.problemSolved || project.description}
+														</span>
+													</span>
 
-											<div className="flex items-center justify-between text-xs text-portfolio-secondary font-mono pt-3 border-t border-portfolio-border/50">
-												<span>Click to view breakdown</span>
-												<ArrowUpRight className="w-3.5 h-3.5 text-portfolio-accent" />
-											</div>
-										</div>
+													<span className="flex items-center justify-between text-xs text-portfolio-secondary font-mono pt-3 border-t border-portfolio-border/50">
+														<span>Click to view breakdown</span>
+														<ArrowUpRight className="w-3.5 h-3.5 text-portfolio-accent" />
+													</span>
+												</button>
+											}
+										/>
 									</div>
 								</div>
 							</div>
@@ -196,6 +203,13 @@ export function Projects({ projects = [] }: ProjectsProps) {
 										{project.summary}
 									</p>
 
+									<ProjectMedia
+										thumbnail={project.thumbnail}
+										title={project.title}
+										onOpen={() => setSelectedProject(project)}
+										className="aspect-video mb-6"
+									/>
+
 									<div className="flex flex-wrap gap-1.5 mb-6">
 										{techs.slice(0, 4).map((tech, i) => (
 											<span
@@ -211,7 +225,8 @@ export function Projects({ projects = [] }: ProjectsProps) {
 								<div className="pt-4 border-t border-portfolio-border flex items-center justify-between">
 									<button
 										onClick={() => setSelectedProject(project)}
-										className="portfolio-detail-link inline-flex items-center gap-1.5 text-xs font-semibold text-portfolio-accent hover:text-portfolio-accent transition-colors"
+										type="button"
+										className="portfolio-detail-link inline-flex items-center gap-1.5 text-xs font-semibold text-portfolio-accent transition-colors"
 									>
 										<span>Read Architecture Specs</span>
 										<ArrowUpRight className="w-3.5 h-3.5" />
