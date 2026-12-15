@@ -129,7 +129,7 @@ export function Projects({ projects = [] }: ProjectsProps) {
 											thumbnail={project.thumbnail}
 											title={project.title}
 											onOpen={() => setSelectedProject(project)}
-											className="aspect-[16/10]"
+											className="aspect-video"
 											fallback={
 												<button
 													type="button"
