@@ -1,4 +1,6 @@
 import { PortfolioMotion } from '@/components/public/PortfolioMotion';
+import { ProjectMedia } from '@/components/public/ProjectMedia';
+import { getProjectThumbnail } from '@/lib/project-media';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -24,7 +26,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const title = project.title;
   const description = (project.summary || project.description).replace(/\s+/g, ' ').trim().slice(0, 160);
   const path = projectPath(project.slug);
-  const image = publicHttpUrl(project.thumbnail, siteUrl);
+  const media = getProjectThumbnail(project.thumbnail);
+  const image = publicHttpUrl(media?.kind === 'video' ? media.poster : media?.src, siteUrl);
 
   return {
     title,
@@ -58,9 +61,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const demo = publicHttpUrl(project.liveUrl);
 
   return (
-    <main className="portfolio-theme min-h-screen bg-portfolio-canvas text-portfolio-text px-4 sm:px-6 py-12 sm:py-20">
+    <main className="portfolio-theme relative min-h-screen bg-portfolio-canvas text-portfolio-text px-4 sm:px-6 py-12 sm:py-20">
       <PortfolioMotion />
-      <article className="max-w-4xl mx-auto">
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none portfolio-ambient z-0" />
+      <article className="relative z-10 max-w-4xl mx-auto">
         <nav aria-label="Breadcrumb" className="text-sm text-portfolio-secondary mb-10">
           <Link href="/" className="portfolio-detail-link hover:text-portfolio-accent">Home</Link>
           <span aria-hidden="true"> / </span>
@@ -71,6 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </p>
         <h1 className="portfolio-hero-line text-3xl sm:text-5xl font-bold tracking-tight mb-4">{project.title}</h1>
         <p className="portfolio-hero-enter portfolio-hero-name text-lg leading-relaxed text-portfolio-secondary mb-8">{project.summary}</p>
+        <ProjectMedia thumbnail={project.thumbnail} title={project.title} className="aspect-video mb-8" />
         {technologies.length > 0 && (
           <section className="mb-8" aria-labelledby="technologies">
             <h2 id="technologies" className="text-xl font-semibold mb-3">Technologies</h2>
